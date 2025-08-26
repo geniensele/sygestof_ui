@@ -1,0 +1,19 @@
+<div >
+    <div class="grid p-fluid grid">
+        <div class="field col-12">
+            <span class="p-float-label mt-2">
+                <input type="text" id="inputtext" pInputText [(ngModel)]="auth.username" name="username">
+                <label for="inputtext">Username</label>
+            </span>
+            <span class="p-float-label mt-2">
+                <input type="text" id="inputtext" pInputText [(ngModel)]="auth.motdepass" name="motdepass">
+                <label for="inputtext">Username</label>
+            </span>
+        </div>
+        
+    </div>
+    <div class="flex justify-content-end">
+        <button pButton pRipple type="button" label="Annuller" (click)="annulEdit()"  class="p-button-danger mr-2"></button>
+        <button pButton pRipple type="button" label="Enregistrer" (click)="edit()"  class="p-button-info "></button>
+    </div>
+</div>

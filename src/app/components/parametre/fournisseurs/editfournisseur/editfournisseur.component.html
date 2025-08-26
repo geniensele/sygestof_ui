@@ -1,0 +1,22 @@
+<div >
+    <div class="grid p-fluid grid">
+        <div class="field col-12">
+            <span class="p-float-label mt-2">
+                <input type="text" id="inputtext" pInputText [(ngModel)]="fournisseur.nomfsseur" name="nomfsseur">
+                <label for="inputtext">Nom</label>
+            </span>
+            <span class="p-float-label mt-2">
+                <input type="text" id="inputtext" pInputText [(ngModel)]="fournisseur.email" name="email">
+                <label for="inputtext">E-mail</label>
+            </span>
+            <span class="p-float-label mt-2">
+                <input type="text" id="inputtext" pInputText [(ngModel)]="fournisseur.telephone" name="telephone">
+                <label for="inputtext">Telephone</label>
+            </span>
+        </div>
+    </div>
+    <div class="flex justify-content-end">
+        <button pButton pRipple type="button" (click)="annulEdit()" label="Annuller"  class="p-button-danger mr-2"></button>
+        <button pButton pRipple type="button" (click)="edit()" label="Enregistrer"   class="p-button-info "></button>
+    </div>
+</div>

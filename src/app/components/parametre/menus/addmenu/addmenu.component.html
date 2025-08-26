@@ -1,0 +1,19 @@
+<div>
+    <form #Formmenu="ngForm">
+        <div class="grid p-fluid">
+            <div class="field col-12">
+                <span class="p-float-label mt-2">
+                    <input type="text" id="inputtext" pInputText ngModel name="nom_menu">
+                    <label for="inputtext">Nom menu</label>
+                </span>
+                <span class="p-float-label mt-2">
+                    <input type="text" id="inputtext" pInputText ngModel name="lien">
+                    <label for="inputtext">lien</label>
+                </span>
+            </div>
+        </div>
+            <div class="flex justify-content-end">
+                <button pButton pRipple type="button" label="Enregistrer" (click)="create(Formmenu)" class="p-button-info "></button>
+            </div>
+    </form>
+</div>

@@ -1,0 +1,54 @@
+<div class="col-xs-7 col-sm-6 col-lg-8" style="border-radius: 20px; overflow: hidden;">
+    <div class="inventory card">
+        <p-table [value]="detapprov" [paginator]="false" [rows]="5">
+            <ng-template pTemplate="caption">
+                <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
+                    <span class="block mt-2 md:mt-0 p-input-icon-left">
+                         <h3> {{param.nomfsseur}}</h3>
+                    </span>
+                        <div class="flex justify-content-end">
+                            <button pButton pRipple type="button" (click)="impressApprov()" label="" icon="pi pi-print" class="p-button-info inline-block "></button>
+                        </div>
+                    </div>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th pSortableColumn="name">Articles
+                        <p-sortIcon field="name"></p-sortIcon>
+                    </th>
+                    <th pSortableColumn="name">qté article
+                        <p-sortIcon field="name"></p-sortIcon>
+                    </th>
+                    <th pSortableColumn="category">prix d'achat
+                        <p-sortIcon field="category"></p-sortIcon>
+                    </th>
+                    <th pSortableColumn="category">total achat
+                        <p-sortIcon field="category"></p-sortIcon>
+                    </th>
+                    <th pSortableColumn="price">actions
+                        <p-sortIcon field="price"></p-sortIcon>
+                    </th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-item>
+                <tr>
+                    <td style="width: 20%;">{{item.libart}}</td>
+                    <td style="width: 20%;">{{item.qteart}}</td>
+                    <td style="width: 20%;">{{item.prixachat}}</td>
+                    <td style="width: 20%;">{{item.totalachat}}</td>
+                    <td style="text-align: center">
+                        <button pButton pRipple (click)="openModalEdit(item)"  type="button" icon="pi pi-pencil" class="p-button-success mr-2 mb-1"></button>
+                        <button pButton pRipple (click)="deleteDet(item.iddetapprov)"  type="button" icon="pi pi-trash" class="p-button-danger mr-2 mb-1"></button>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer" let-item>
+                <tr>
+                    <td style="text-align: center; font-weight: bold;">Total à payer :</td>
+                    <td colspan="4" style="font-weight: bold;text-align: center">{{param.montantapprov}}</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+

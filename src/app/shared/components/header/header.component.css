@@ -1,0 +1,140 @@
+nav {
+  background-color: #3baae3;
+  background-image: url('/assets/adminkit-dev/img/fonds/banr1.jpg');
+  background-size: cover;
+  position: relative;
+  margin: 0px;
+  padding: 0px; /*background: #4b6c9e;*/
+  width: 100%;
+  height: 150px;
+  -webkit-transition: -webkit-transform 0.3s ease-in-out, width 0.3s ease-in-out;
+  -moz-transition: -moz-transform 0.3s ease-in-out, width 0.3s ease-in-out;
+  -o-transition: -o-transform 0.3s ease-in-out, width 0.3s ease-in-out;
+  transition: transform 0.3s ease-in-out, width 0.3s ease-in-out;
+}
+
+@media(max-width: 1024px) {
+  nav {
+      background-color: #3baae3;
+      background-image: url('/assets/adminkit-dev/img/fonds/banr1_679x150.png');
+      background-size: cover;
+      position: relative;
+      margin: 0px;
+      padding: 0px;
+      width: 100%;
+      height: 150px;
+      -webkit-transition: -webkit-transform 0.3s ease-in-out, width 0.3s ease-in-out;
+      -moz-transition: -moz-transform 0.3s ease-in-out, width 0.3s ease-in-out;
+      -o-transition: -o-transform 0.3s ease-in-out, width 0.3s ease-in-out;
+      transition: transform 0.3s ease-in-out, width 0.3s ease-in-out;  
+  }
+}
+
+@media(max-width: 800px) {
+  nav {
+      background-color: #3baae3;
+      background-image: url('/assets/adminkit-dev/img/fonds/banr1_679x150.png');
+      background-size: cover;
+      position: relative;
+      margin: 0px;
+      padding: 0px;
+      width: 100%;
+      height: 150px;
+      -webkit-transition: -webkit-transform 0.3s ease-in-out, width 0.3s ease-in-out;
+      -moz-transition: -moz-transform 0.3s ease-in-out, width 0.3s ease-in-out;
+      -o-transition: -o-transform 0.3s ease-in-out, width 0.3s ease-in-out;
+      transition: transform 0.3s ease-in-out, width 0.3s ease-in-out;
+  }
+}
+
+
+/* Extra small devices (phones, 600px and down) */
+/*@media only screen and (max-width: 600px) {
+  nav {
+    background-color: #3baae3;
+    background-image: url('/assets/adminkit-dev/img/fonds/banr1_679x150.png');
+    background-size: cover;
+    position: relative;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+    height: 150px;
+    -webkit-transition: -webkit-transform 0.3s ease-in-out, width 0.3s ease-in-out;
+    -moz-transition: -moz-transform 0.3s ease-in-out, width 0.3s ease-in-out;
+    -o-transition: -o-transform 0.3s ease-in-out, width 0.3s ease-in-out;
+    transition: transform 0.3s ease-in-out, width 0.3s ease-in-out;
+  }
+}*/
+
+/* Small devices (portrait tablets and large phones, 600px and up) */
+/*@media only screen and (min-width: 600px) {
+  nav {
+    background-color: #3baae3;
+    background-image: url('/assets/adminkit-dev/img/fonds/banr1_679x150.png');
+    background-size: cover;
+    position: relative;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+    height: 150px;
+    -webkit-transition: -webkit-transform 0.3s ease-in-out, width 0.3s ease-in-out;
+    -moz-transition: -moz-transform 0.3s ease-in-out, width 0.3s ease-in-out;
+    -o-transition: -o-transform 0.3s ease-in-out, width 0.3s ease-in-out;
+    transition: transform 0.3s ease-in-out, width 0.3s ease-in-out;
+  }
+}*/
+
+/* Medium devices (landscape tablets, 768px and up) */
+/*@media only screen and (min-width: 768px) {
+  nav {
+    background-color: #3baae3;
+    background-image: url('/assets/adminkit-dev/img/fonds/banr1_679x150.png');
+    background-size: cover;
+    position: relative;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+    height: 150px;
+    -webkit-transition: -webkit-transform 0.3s ease-in-out, width 0.3s ease-in-out;
+    -moz-transition: -moz-transform 0.3s ease-in-out, width 0.3s ease-in-out;
+    -o-transition: -o-transform 0.3s ease-in-out, width 0.3s ease-in-out;
+    transition: transform 0.3s ease-in-out, width 0.3s ease-in-out;
+  }
+}*/
+
+/* Large devices (laptops/desktops, 992px and up) */
+/*@media only screen and (min-width: 992px) {
+  nav {
+    background-color: #3baae3;
+    background-image: url('/assets/adminkit-dev/fonts/banr1_679x150.png');
+    background-size: cover;
+    position: relative;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+    height: 150px;
+    -webkit-transition: -webkit-transform 0.3s ease-in-out, width 0.3s ease-in-out;
+    -moz-transition: -moz-transform 0.3s ease-in-out, width 0.3s ease-in-out;
+    -o-transition: -o-transform 0.3s ease-in-out, width 0.3s ease-in-out;
+    transition: transform 0.3s ease-in-out, width 0.3s ease-in-out;  
+  }
+}
+*/
+/* Extra large devices (large laptops and desktops, 1200px and up) */
+/*@media only screen and (max-width: 1281px) {
+  nav {
+    background-color: #3baae3;
+    background-image: url('/assets/adminkit-dev/fonts/banr1_957x150.png');
+    background-size: cover;
+    position: relative;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+    height: 150px;
+    -webkit-transition: -webkit-transform 0.3s ease-in-out, width 0.3s ease-in-out;
+    -moz-transition: -moz-transform 0.3s ease-in-out, width 0.3s ease-in-out;
+    -o-transition: -o-transform 0.3s ease-in-out, width 0.3s ease-in-out;
+    transition: transform 0.3s ease-in-out, width 0.3s ease-in-out;  
+  }
+}
+*/

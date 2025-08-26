@@ -1,0 +1,36 @@
+<div>
+    <form #Formarticle="ngForm">
+        <div class="grid p-fluid grid">
+            <div class="field col-12">
+                <span class="p-float-label mt-2">
+                    <input type="text" id="inputtext" pInputText ngModel name="libart">
+                    <label for="inputtext">Nom article</label>
+                </span>
+                <span class="p-float-label mt-2">
+                    <input type="text" id="inputtext" pInputText ngModel name="prixachat">
+                    <label for="inputtext">Prix d'achat</label>
+                </span>
+                <span class="p-float-label mt-2">
+                    <input type="text" id="inputtext" pInputText ngModel name="prixvente">
+                    <label for="inputtext">Prix de vente</label>
+                </span>
+            </div>
+            <div class="grid ml-2">
+                <div class="col-12 md:col-4">
+                    <div class="field-radiobutton">
+                        <p-radioButton name="etat" value="1" ngModel id="city1"></p-radioButton>
+                        <label for="city1">Active</label>
+                    </div>
+                    <div class="field-radiobutton">
+                        <p-radioButton name="etat" value="0" ngModel id="city2"></p-radioButton>
+                        <label for="city2">Desactive</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="flex justify-content-end">
+            <button pButton pRipple type="button" label="Enregistrer" (click)="create(Formarticle)"
+                class="p-button-info "></button>
+        </div>
+    </form>
+</div>

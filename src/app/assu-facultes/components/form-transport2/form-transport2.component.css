@@ -1,0 +1,131 @@
+
+.retourA{
+  min-width: 20px;background: #8b89899e;border-radius: 50%;padding: 4px 10px 4px 10px;color: #fff;text-align: center;margin-top: -31px;
+}
+
+.retourA:hover {
+  background-color: rgb(19, 19, 19);
+  font-weight: bold;
+  cursor: pointer;
+}
+.mat-mdc-table {
+  border:  1px solid #45aac5;
+  /*-moz-border-radius: 6px;
+  -webkit-border-radius: 6px;
+  border-radius: 6px;*/
+  text-decoration: none;
+  border-spacing: 0;
+  width: 100%;
+}
+
+  .mat-mdc-table td {
+      border-left: 1px solid #ccc;
+      border-top: 1px solid #fff;
+      padding: 0 3px;
+      font-size: 0.85em;
+      text-decoration: none;
+  }
+
+  .mat-mdc-table th {
+      /*background-color: #3baae3;*/
+      background-image: linear-gradient(to right, #3baae3 0%, #12D8FA  51%, #3baae3  100%);
+      /*background: url("../theme/jquery-ui/cupertino/images/ui-bg_glass_50_3baae3_1x400.png") repeat-x scroll 50% 50% #3baae3;*/
+      /*-webkit-box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset;
+      -moz-box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset;
+      -ms-box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset;
+      -o-box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset;*/
+      color: #fff;
+      text-align: center;
+      border-top-style: none;
+      border-top-color: inherit;
+      border-top-width: medium;
+      font-weight: bold;
+      height: 23px;
+      border-left: 1px solid #ccc;
+      border-top: 1px solid #fff;
+      padding: 0 3px;
+      font-size: 1.1em;
+      text-decoration: none;
+  }
+
+  .mat-mdc-table th a {
+      color: #fff;
+      text-decoration: none;
+  }
+
+  .mat-mdc-table td {
+      color: #000;
+      font-weight: normal;
+  }
+
+  .mat-mdc-table th:first-child {
+      -moz-border-radius: 6px 0 0 0;
+      -webkit-border-radius: 6px 0 0 0;
+      -ms-border-radius: 6px 0 0 0;
+      -o-border-radius: 6px 0 0 0;
+      border-radius: 6px 0 0 0;
+  }
+
+  .mat-mdc-table th:last-child {
+      -moz-border-radius: 0 6px 0 0;
+      -webkit-border-radius: 0 6px 0 0;
+      -ms-border-radius: 0 6px 0 0;
+      -o-border-radius: 0 6px 0 0;
+      border-radius: 0 6px 0 0;
+  }
+
+  .mat-mdc-table th:only-child {
+      -moz-border-radius: 6px 6px 0 0;
+      -webkit-border-radius: 6px 6px 0 0;
+      -ms-border-radius: 6px 6px 0 0;
+      -o-border-radius: 6px 6px 0 0;
+      border-radius: 6px 6px 0 0;
+  }
+
+  .mat-mdc-table tr:last-child td:first-child {
+      -moz-border-radius: 0 0 0 6px;
+      -webkit-border-radius: 0 0 0 6px;
+      -ms-border-radius: 0 0 0 6px;
+      -o-border-radius: 0 0 0 6px;
+      border-radius: 0 0 0 6px;
+  }
+
+  .mat-mdc-table tr:last-child td:last-child {
+      -moz-border-radius: 0 0 6px 0;
+      -webkit-border-radius: 0 0 6px 0;
+      -ms-border-radius: 0 0 6px 0;
+      -o-border-radius: 0 0 6px 0;
+      border-radius: 0 0 6px 0;
+  }
+
+  .mat-mdc-table tr:nth-child(odd) {
+
+      /*background-color: #f0e8ed;*/
+  }
+
+
+  .mat-mdc-table tr:nth-child(even) {
+      /*background: url("../theme/jquery-ui/cupertino/images/ui-bg_glass_80_d7ebf9_1x400.png") repeat-x scroll 50% 50% #d7ebf9;*/
+      background-color: #edf1f3;
+  }
+
+  .mat-mdc-table .mdc-data-table__row {
+      height: 22px;
+    }
+
+  .mat-mdc-table .mdc-data-table__header-row {
+      height: 36px;
+    }
+
+    :host ::ng-deep  .p-frozen-column {
+        font-weight: bold;
+    }
+
+    :host ::ng-deep .p-datatable-frozen-tbody {
+        font-weight: bold;
+    }
+
+    :host ::ng-deep .p-progressbar {
+        height:.5rem;
+    }

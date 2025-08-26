@@ -125,5 +125,8 @@
             }
         }
     },
-    "defaultProject": "sapphire"
+    "defaultProject": "sapphire",
+    "cli": {
+      "analytics": "735c2535-2b28-41a6-a7ca-e4bfe10469e2"
+    }
 }

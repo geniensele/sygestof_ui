@@ -1,0 +1,22 @@
+.parent-container {
+    transition: width 0.3s ease-in-out;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.reduced-width {
+    width: 40%;
+    display: inline-block;
+}
+
+.child-container {
+    width: 60%;
+    display: inline-block;
+    vertical-align: top;
+}
+
+.tableHead{
+    color: cadetblue;
+}

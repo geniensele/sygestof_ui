@@ -1,0 +1,138 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="card">
+            <div class="grid formgrid p-fluid">
+                <div class="col-6 col-offset-3">
+    <p-selectButton [options]="btnOptions" [(ngModel)]="valSelect"
+    optionLabel="name" (click)="onChangeBtn()"></p-selectButton>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <p-table #dt [value]="dataSource" [columns]="cols" responsiveLayout="scroll"
+            [rows]="5" [globalFilterFields]="['nomassu','pstnassu','prenassu','profassu']"
+            [rows]="5" [paginator]="true" [rowsPerPageOptions]="[5,10,15,20]" [showCurrentPageReport]="true"
+         currentPageReportTemplate="Affichage de l'element {first} to {last} of {totalRecords} entrés"
+         [(selection)]="selectedPersonne" selectionMode="multiple" [rowHover]="true" dataKey="id" *ngIf="indice==1">
+                <ng-template pTemplate="caption">
+                    <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
+                        <span class="block mt-2 md:mt-0 p-input-icon-left">
+                            <i class="pi pi-search"></i>
+                            <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search..."  class="w-full sm:w-auto"/>
+                        </span>
+
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th pSortableColumn="nomassu">Nom <p-sortIcon field="nomassu"></p-sortIcon></th>
+                        <th pSortableColumn="pstnassu">Postnom <p-sortIcon field="pstnassu"></p-sortIcon></th>
+                        <th pSortableColumn="prenassu">Prenom <p-sortIcon field="prenassu"></p-sortIcon></th>
+                        <th pSortableColumn="profassu">Profession <p-sortIcon field="profassu"></p-sortIcon></th>
+                        <th pSortableColumn="telassu">Telephone <p-sortIcon field="telassu"></p-sortIcon></th>
+                        <th></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-row>
+                    <tr>
+                        <td style="width:20%; min-width:10rem;" (click)="onDetail(row)">
+                        <span class="p-column-title">Nom</span>
+                          <a style="cursor: pointer;">{{row.nomassu}}</a>
+                        </td>
+                        <td style="width:20%; min-width:10rem;">
+                            <span class="p-column-title">Postnom</span>
+                            {{row.pstnassu}}
+                        </td>
+                        <td style="width:20%; min-width:10rem;">
+                            <span class="p-column-title">Prenom</span>
+                            {{row.prenassu}}
+                        </td>
+
+                        <td style="width:15%; min-width:10rem;">
+                            <span class="p-column-title">Profession</span>
+                               {{row.profassu}}
+                            </td>
+                            <td style="width:15%; min-width:10rem;">
+                                <span class="p-column-title">Telephone</span>
+                                {{row.telassu}}
+                            </td>
+                        <td>
+                            <div class="flex">
+                                <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="editSous(row)"></button>
+                             </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+            <p-table #dt [value]="dataSource" [columns]="cols" responsiveLayout="scroll"
+            [rows]="5" [globalFilterFields]="['nomassu','pstnassu','prenassu','profassu','desoassu']"
+            [rows]="5" [paginator]="true" [rowsPerPageOptions]="[5,10,15,20]" [showCurrentPageReport]="true"
+         currentPageReportTemplate="Affichage de l'element {first} to {last} of {totalRecords} entrés"
+         [(selection)]="selectedPersonne" selectionMode="multiple" [rowHover]="true" dataKey="id" *ngIf="indice==2">
+                <ng-template pTemplate="caption">
+                    <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
+                        <span class="block mt-2 md:mt-0 p-input-icon-left">
+                            <i class="pi pi-search"></i>
+                            <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search..."  class="w-full sm:w-auto"/>
+                        </span>
+
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th pSortableColumn="desoassu">Entreprise <p-sortIcon field="desoassu"></p-sortIcon></th>
+                        <th pSortableColumn="rccmassu">RCCM <p-sortIcon field="rccmassu"></p-sortIcon></th>
+                        <th pSortableColumn="nomassu">Nom <p-sortIcon field="nomassu"></p-sortIcon></th>
+                        <th pSortableColumn="pstnassu">Postnom <p-sortIcon field="pstnassu"></p-sortIcon></th>
+                        <th pSortableColumn="prenassu">Prenom <p-sortIcon field="prenassu"></p-sortIcon></th>
+                        <th pSortableColumn="profassu">Profession <p-sortIcon field="profassu"></p-sortIcon></th>
+                        <th pSortableColumn="telassu">Telephone <p-sortIcon field="telassu"></p-sortIcon></th>
+                        <th></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-row>
+                    <tr>
+                        <td style="width:20%; min-width:10rem;" (click)="onDetail(row)">
+                        <span class="p-column-title">Entreprise</span>
+                          <a style="cursor: pointer;">{{row.desoassu}}</a>
+                        </td>
+                        <td style="width:10%; min-width:10rem;">
+                            <span class="p-column-title">RCCM</span>
+                            {{row.rccmassu}}
+                        </td>
+                        <td style="width:15%; min-width:10rem;" (click)="onDetail(row)">
+                            <span class="p-column-title">Nom</span>
+                            <a style="cursor: pointer;">{{row.nomassu}}</a>
+                            </td>
+                            <td style="width:15%; min-width:10rem;">
+                                <span class="p-column-title">Postnom</span>
+                                {{row.pstnassu}}
+                            </td>
+                        <td style="width:15%; min-width:10rem;">
+                            <span class="p-column-title">Prenom</span>
+                            {{row.prenassu}}
+                        </td>
+
+                        <td style="width:10%; min-width:10rem;">
+                            <span class="p-column-title">Profession</span>
+                               {{row.profassu}}
+                            </td>
+                            <td style="width:10%; min-width:10rem;">
+                                <span class="p-column-title">Telephone</span>
+                                {{row.telassu}}
+                            </td>
+                        <td>
+                            <div class="flex">
+                                <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="editSous(row)"></button>
+                             </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+        </div>
+    </div>
+    <app-modif-personne 
+    [souscriptModel]="souscriptModel"></app-modif-personne>
+<app-details-assurees 
+[modelSouscripteur]="modelSouscripteur"></app-details-assurees>

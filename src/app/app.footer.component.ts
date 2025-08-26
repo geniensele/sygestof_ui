@@ -6,15 +6,14 @@ import { Component } from '@angular/core';
         <div class="layout-footer">
             <div class="grid">
                 <div class="col">
-                    <img src="assets/layout/images/logo-white.svg" alt="sapphire-layout" />
-                    <div class="layout-footer-appname">PrimeNG Premium Template</div>
+                    <img src="assets/images/sygestof.png" alt="" style="width: 200px;height: 100px;" />
+                    <div class="layout-footer-appname"><b>Meilleurs outils pour la gestion des stocks et facturation</b></div>
                 </div>
                 <div class="col">
-                    <span>All Rights Reserved</span>
+                    <span><b>All Rights Reserved</b></span>
                 </div>
             </div>
-        </div>
-    `
+        </div>`
 })
 export class AppFooterComponent {
 

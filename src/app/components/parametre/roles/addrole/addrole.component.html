@@ -1,0 +1,15 @@
+<div>
+    <form #Formrole="ngForm">
+        <div class="grid p-fluid">
+            <div class="field col-12">
+                <span class="p-float-label mt-2">
+                    <input type="text" id="inputtext" pInputText ngModel name="nomrole">
+                    <label for="inputtext">Role</label>
+                </span>
+            </div>
+        </div>
+            <div class="flex justify-content-end">
+                <button pButton pRipple type="button" label="Enregistrer" (click)="create(Formrole)" class="p-button-info "></button>
+            </div>
+    </form>
+</div>

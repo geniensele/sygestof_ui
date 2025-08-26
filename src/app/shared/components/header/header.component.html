@@ -1,0 +1,33 @@
+
+<nav class="navbar navbar-expand navbar-light">
+  <a class="sidebar-toggle js-sidebar-toggle text-white">
+    <img src="assets/adminkit-dev/img/icons/icon-48x48.png" alt="...">
+  </a>
+  <!--
+  <div class="text-center">
+    <img src="assets/adminkit-dev/img/logo_sonas.png" alt="..." class="img-fluid"
+      width="152" height="182" />
+  </div>
+-->
+  <div class="navbar-collapse collapse">
+    <ul class="navbar-nav navbar-align">
+      <li class="nav-item dropdown">
+        <a class="nav-icon dropdown-toggle d-inline-block d-sm-none" href="#" data-bs-toggle="dropdown">
+          <i class="align-middle" data-feather="settings"></i>
+        </a>
+
+        <a class="nav-link dropdown-toggle d-none d-sm-inline-block" href="#" data-bs-toggle="dropdown">
+          <!--
+          <img src="assets/adminkit-dev/img/avatars/avatar.jpg" class="avatar img-fluid rounded me-1" alt="Charles Hall" /> <span class="text-dark">Charles Hall</span>
+        -->
+        <i class="align-middle avatar img-fluid rounded me-1 text-white" data-feather="user" style="width:36px;height:36px;"></i> <span class="text-white"> {{this.userLogin.nom}}</span>
+        </a>
+        <div class="dropdown-menu dropdown-menu-end">
+          <a class="dropdown-item" (click)="onRoutes()" ><i class="align-middle me-1" data-feather="user"></i> Profile</a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item" href="javascript:void(0)" (click)="onLogout()"><i class="align-middle me-1" data-feather="log-out"></i> Se déconnecter</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</nav>

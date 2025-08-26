@@ -1,0 +1,276 @@
+<div class="grid mt-2">
+    <div class="col-12">
+		<div class="card">
+            <h4>Assurée Bien du Souscripteur</h4>
+                <hr>
+                <div class="grid formgrid" *ngIf="modelSouscripteur.assumoph=='oui'">
+                    <div class="col-12 mb-2 lg:col-4 lg:mb-0">
+                        <span>Entreprise : </span>
+                        <span>{{modelSouscripteur.desoassu}}</span>
+                    </div>
+                    <div class="col-12 mb-2 lg:col-4 lg:mb-0">
+                        <span>Rccm : </span>
+                        <span>{{modelSouscripteur.rccmassu}}</span>
+                    </div>
+                    <div class="col-12 mb-2 lg:col-4 lg:mb-0">
+                        <span>NIF : </span>
+                        <span>{{modelSouscripteur.nifassu}}</span>
+                    </div>
+                </div>
+                <hr *ngIf="modelSouscripteur.assumoph=='oui'">
+                <div class="grid formgrid">
+                    <div class="col-12 mb-2 lg:col-4 lg:mb-0">
+                        <span>Nom : </span>
+                        <span>{{modelSouscripteur.nomassu}}</span>
+                    </div>
+                    <div class="col-12 mb-2 lg:col-4 lg:mb-0">
+                        <span>Post nom : </span>
+                        <span>{{modelSouscripteur.pstnassu}}</span>
+                    </div>
+                    <div class="col-12 mb-2 lg:col-4 lg:mb-0">
+                        <span>Prenom : </span>
+                        <span>{{modelSouscripteur.prenassu}}</span>
+                    </div>
+                </div>
+                <div class="grid formgrid mt-2 mb-2">
+                    <div class="col-12 mb-2 lg:col-4 lg:mb-0">
+                        <span>Adresse : </span>
+                        <span>Size {{modelSouscripteur.avenuassu}} N°
+                            {{modelSouscripteur.adnuassu}}, {{modelSouscripteur.adqtassu}},
+                            {{modelSouscripteur.paetassu}}, {{modelSouscripteur.adcoassu}}</span>
+                    </div>
+                    <div class="col-12 mb-2 lg:col-4 lg:mb-0">
+                        <span>Téléphone : </span>
+                        <span>{{modelSouscripteur.telassu}}</span>
+                    </div>
+                    <div class="col-12 mb-2 lg:col-4 lg:mb-0">
+                        <span>E-mail : </span>
+                        <span>{{modelSouscripteur.mailassu}}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <p-tabView orientation="left" (onChange)="onclickTab($event)">
+                    <p-tabPanel header="{{count}}" class="line-height-3 m-0">
+                        <div class="grid formgrid p-fluid">
+                            <div class="col-6 col-offset-3">
+     <p-selectButton [options]="paymentOptions" [(ngModel)]="valSelect"
+      optionLabel="name" (click)="onChangeBtn()"></p-selectButton>
+                            </div>
+                        </div>
+                    <div class="col-12" *ngIf="indice==1">
+                            <p-table #dt [value]="dataSource" [columns]="cols" responsiveLayout="scroll" [rows]="5" [globalFilterFields]="['numepoli','type_garantie','lib_dureass']" [rows]="5" [paginator]="true" [rowsPerPageOptions]="[5,10,15,20]" [showCurrentPageReport]="true" currentPageReportTemplate="Affichage de l'element {first} to {last} of {totalRecords} entrés" [(selection)]="selectedSouscript" selectionMode="multiple" [rowHover]="true" dataKey="id">
+                                <ng-template pTemplate="caption">
+                                    <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
+                                        <span class="block mt-2 md:mt-0 p-input-icon-left">
+                                            <i class="pi pi-search"></i>
+                                            <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search..."  class="w-full sm:w-auto"/>
+                                        </span>
+                                        <div class="">
+                                            <button pButton pRipple type="button" icon="pi pi-plus" label="Ajouter bien" class="p-button-success mr-2 mb-2" (click)="openAddBien()"></button>
+                                            <button pButton pRipple type="button" icon="pi pi-book" label="Payer" class="p-button-success mr-2 mb-2" *ngIf="rowsbien.length" (click)="openPaiement()"></button>
+                                        </div>
+
+                                    </div>
+                                </ng-template>
+                                <ng-template pTemplate="header">
+                                    <tr>
+                                        <th pSortableColumn="numepoli">N° police <p-sortIcon field="numepoli"></p-sortIcon></th>
+                                        <th pSortableColumn="type_garantie">Garantie <p-sortIcon field="type_garantie"></p-sortIcon></th>
+                                        <th pSortableColumn="lib_dureass">Durée <p-sortIcon field="lib_dureass"></p-sortIcon></th>
+                                        <th pSortableColumn="primnett">Prime <p-sortIcon field="primnett"></p-sortIcon></th>
+                                        <th pSortableColumn="fraisacc">Accessoire <p-sortIcon field="fraisacc"></p-sortIcon></th>
+                                        <th pSortableColumn="tvajoute">TVA <p-sortIcon field="tvajoute"></p-sortIcon></th>
+                                        <th pSortableColumn="primetotale">Total <p-sortIcon field="primetotale"></p-sortIcon></th>
+                                        <th></th>
+                                    </tr>
+                                </ng-template>
+                                <ng-template pTemplate="body" let-row>
+                                    <tr>
+                                        <td style="width:20%; min-width:10rem;">
+                                        <span class="p-column-title">N° police</span>
+                                           {{row.numepoli}}
+                                        </td>
+                                        <td style="width:20%; min-width:10rem;">
+                                            <span class="p-column-title">Garantie</span>
+                                            {{row.type_garantie}}
+                                        </td>
+                                        <td style="width:15%; min-width:10rem;">
+                                            <span class="p-column-title">Durée</span>
+                                            {{row.lib_dureass}}
+                                        </td>
+
+                                        <td style="width:10%; min-width:10rem;">
+                                            <span class="p-column-title">Prime</span>
+                                               {{row.primnett}}
+                                            </td>
+                                            <td style="width:10%; min-width:10rem;">
+                                                <span class="p-column-title">Accessoire</span>
+                                                {{row.fraisacc}}
+                                            </td>
+                                            <td style="width:10%; min-width:10rem;">
+                                                <span class="p-column-title">TVA</span>
+                                                {{row.tvajoute}}
+                                            </td>
+                                            <td style="width:10%; min-width:10rem;">
+                                                <span class="p-column-title">Total</span>
+                                                {{row.primetotale}}
+                                            </td>
+
+                                        <td>
+                                            <div class="flex">
+                                                <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="editSous(row)"></button>
+                                                <button pButton pRipple icon="pi pi-book" class="p-button-rounded p-button-primary mr-2" (click)="onPrint(row)"></button>
+                                             </div>
+                                        </td>
+                                    </tr>
+                                </ng-template>
+                            </p-table>
+                     </div>
+                     <div class="col-12" *ngIf="indice==2">
+                        <p-table #dt [value]="dataSource" [columns]="cols" responsiveLayout="scroll" [rows]="5" [globalFilterFields]="['numepoli','type_garantie','lib_dureass']" [rows]="5" [paginator]="true" [rowsPerPageOptions]="[5,10,15,20]" [showCurrentPageReport]="true" currentPageReportTemplate="Affichage de l'element {first} to {last} of {totalRecords} entrés" [(selection)]="selectedSouscript" selectionMode="multiple" [rowHover]="true" dataKey="id">
+                            <ng-template pTemplate="caption">
+                                <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
+                                    <span class="block mt-2 md:mt-0 p-input-icon-left">
+                                        <i class="pi pi-search"></i>
+                                        <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search..."  class="w-full sm:w-auto"/>
+                                    </span>
+                                    <div class="">
+                                        <button pButton pRipple type="button" icon="pi pi-plus" label="Ajouter bien" class="p-button-success mr-2 mb-2" (click)="openAddBien()"></button>
+                                        <button pButton pRipple type="button" icon="pi pi-book" label="Payer" class="p-button-success mr-2 mb-2" *ngIf="countline>=5" (click)="openPaiement()"></button>
+                                    </div>
+
+                                </div>
+                            </ng-template>
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th pSortableColumn="numepoli">N° police <p-sortIcon field="numepoli"></p-sortIcon></th>
+                                    <th pSortableColumn="type_garantie">Garantie <p-sortIcon field="type_garantie"></p-sortIcon></th>
+                                    <th pSortableColumn="lib_dureass">Durée <p-sortIcon field="lib_dureass"></p-sortIcon></th>
+                                    <th pSortableColumn="primnett">Prime <p-sortIcon field="primnett"></p-sortIcon></th>
+                                    <th pSortableColumn="fraisacc">Accessoire <p-sortIcon field="fraisacc"></p-sortIcon></th>
+                                    <th pSortableColumn="tvajoute">TVA <p-sortIcon field="tvajoute"></p-sortIcon></th>
+                                    <th pSortableColumn="primetotale">Total <p-sortIcon field="primetotale"></p-sortIcon></th>
+                                    <th></th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-row>
+                                <tr>
+                                    <td style="width:20%; min-width:10rem;">
+                                    <span class="p-column-title">N° police</span>
+                                       {{row.numepoli}}
+                                    </td>
+                                    <td style="width:20%; min-width:10rem;">
+                                        <span class="p-column-title">Garantie</span>
+                                        {{row.type_garantie}}
+                                    </td>
+                                    <td style="width:15%; min-width:10rem;">
+                                        <span class="p-column-title">Durée</span>
+                                        {{row.lib_dureass}}
+                                    </td>
+
+                                    <td style="width:10%; min-width:10rem;">
+                                        <span class="p-column-title">Prime</span>
+                                           {{row.primnett}}
+                                        </td>
+                                        <td style="width:10%; min-width:10rem;">
+                                            <span class="p-column-title">Accessoire</span>
+                                            {{row.fraisacc}}
+                                        </td>
+                                        <td style="width:10%; min-width:10rem;">
+                                            <span class="p-column-title">TVA</span>
+                                            {{row.tvajoute}}
+                                        </td>
+                                        <td style="width:10%; min-width:10rem;">
+                                            <span class="p-column-title">Total</span>
+                                            {{row.primetotale}}
+                                        </td>
+
+                                    <td>
+                                        <div class="flex">
+                                            <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" (click)="editSous(row)"></button>
+                                            <button pButton pRipple icon="pi pi-book" class="p-button-rounded p-button-primary mr-2" (click)="onPrint(row)"></button>
+                                         </div>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                        </p-table>
+                 </div>
+                    </p-tabPanel>
+                    <p-tabPanel header="({{_rowsHisto.length}}) Historique" class="line-height-3 m-0">
+                        <div class="col-12">
+                            <p-table #dt [value]="dataSourceHisto" [columns]="cols" responsiveLayout="scroll" [rows]="5" [globalFilterFields]="['numepoli','type_garantie','lib_dureass']" [rows]="5" [paginator]="true" [rowsPerPageOptions]="[5,10,15,20]" [showCurrentPageReport]="true" currentPageReportTemplate="Affichage de l'element {first} to {last} of {totalRecords} entrés" [(selection)]="selectedSouscript" selectionMode="multiple" [rowHover]="true" dataKey="id">
+                                <ng-template pTemplate="caption">
+                                    <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
+                                        <span class="block mt-2 md:mt-0 p-input-icon-left">
+                                            <i class="pi pi-search"></i>
+                                            <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search..."  class="w-full sm:w-auto"/>
+                                        </span>
+                                    </div>
+                                </ng-template>
+                                <ng-template pTemplate="header">
+                                    <tr>
+                                        <th pSortableColumn="numepoli">N° police <p-sortIcon field="numepoli"></p-sortIcon></th>
+                                        <th pSortableColumn="type_garantie">N° certificat <p-sortIcon field="type_garantie"></p-sortIcon></th>
+                                        <th pSortableColumn="type_garantie">Date souscription <p-sortIcon field="type_garantie"></p-sortIcon></th>
+                                        <th pSortableColumn="lib_dureass">Prime <p-sortIcon field="lib_dureass"></p-sortIcon></th>
+                                        <th pSortableColumn="fraisacc">Accessoire <p-sortIcon field="fraisacc"></p-sortIcon></th>
+                                        <th pSortableColumn="primnett">Surprime <p-sortIcon field="primnett"></p-sortIcon></th>
+                                        <th pSortableColumn="tvajoute">TVA <p-sortIcon field="tvajoute"></p-sortIcon></th>
+                                        <th pSortableColumn="primetotale">Total <p-sortIcon field="primetotale"></p-sortIcon></th>
+                                        <th></th>
+                                    </tr>
+                                </ng-template>
+                                <ng-template pTemplate="body" let-row>
+                                    <tr>
+                                        <td style="width:15%; min-width:10rem;">
+                                        <span class="p-column-title">N° police</span>
+                                           {{row.numepoli}}
+                                        </td>
+                                        <td style="width:15%; min-width:10rem;">
+                                            <span class="p-column-title">N° certificat</span>
+                                            {{row.numcertificat}}
+                                        </td>
+                                        <td style="width:10%; min-width:10rem;">
+                                            <span class="p-column-title">Date souscription</span>
+
+                                        </td>
+                                        <td style="width:10%; min-width:10rem;">
+                                            <span class="p-column-title">Prime</span>
+                                            {{row.primnett}}
+                                        </td>
+                                        <td style="width:10%; min-width:10rem;">
+                                            <span class="p-column-title">Accessoire</span>
+                                            {{row.fraisacc}}
+                                        </td>
+                                        <td style="width:10%; min-width:10rem;">
+                                            <span class="p-column-title">Surprime</span>
+                                               {{row.msurpapp}}
+                                            </td>
+                                            <td style="width:10%; min-width:10rem;">
+                                                <span class="p-column-title">TVA</span>
+                                                {{row.tvajoute}}
+                                            </td>
+                                            <td style="width:10%; min-width:10rem;">
+                                                <span class="p-column-title">Total</span>
+                                                {{row.mtriordi}}
+                                            </td>
+
+                                        <td>
+                                            <div class="flex">
+                                                <button pButton pRipple icon="pi pi-money-bill" class="p-button-rounded p-button-success mr-2" (click)="onQuittance(row.id)"></button>
+                                                <button pButton pRipple icon="pi pi-book" class="p-button-rounded p-button-primary mr-2" (click)="onPrint(row)"></button>
+                                                <button pButton pRipple icon="pi pi-book" class="p-button-rounded p-button-success mr-2"  (click)="onPrintCertificat(row)" [disabled]="!row.certificat"></button>
+                                                <button pButton pRipple type="button" icon="pi pi-check" class="p-button-rounded mr-2 mb-2" (click)="onEnvoieMail(row.id)" *ngIf="row.numcertificat"></button>
+                                                <button pButton pRipple type="button" icon="pi pi-telegram" class="p-button-rounded p-button-danger mr-2 mb-2" (click)="demandeCertificat(row)" *ngIf="!row.numcertificat"></button>
+                                             </div>
+                                        </td>
+                                    </tr>
+                                </ng-template>
+                            </p-table>
+                    </div>
+                    </p-tabPanel>
+                </p-tabView>
+            </div>
+        </div>
+    </div>

@@ -1,0 +1,163 @@
+<p-dialog  [style]="{width: '1000px'}"
+ [header]="souscriptModel.denomination" [modal]="true"
+    class="p-fluid">
+    <div class="col-12" *ngIf="souscriptModel.id_persmorale">
+        <div class="grid">
+         <div class="col-12 md:col-6">
+             <div class="field">
+                 <label htmlFor="Dénomination">Dénomination</label>
+                 <span class="p-float-label">
+                     <input type="text" id="Dénomination" pInputText
+                     [(ngModel)]="souscriptModel.denomination">
+                     <label for="Dénomination">Dénomination</label>
+                 </span>
+             </div>
+             <div class="field">
+                 <label htmlFor="rcmm">N°RCCM</label>
+                 <span class="p-float-label">
+                    <input type="text" id="rccm" pInputText [(ngModel)]="souscriptModel.rccmassu">
+                     <label for="rccm">N°RCCM</label>
+                 </span>
+             </div>
+         </div>
+         <div class="col-12 md:col-6">
+             <div class="field">
+                 <label htmlFor="nif">NIF</label>
+                 <span class="p-float-label">
+                    <input type="text" id="nif" pInputText [(ngModel)]="souscriptModel.nifassu">
+                     <label for="nif">NIF</label>
+                 </span>
+             </div>
+             <label>Assujeti à la TVA</label>
+             <div class="grid mt-2">
+                 <div class="col-12 md:col-6">
+                     <div class="field-radiobutton">
+                         <p-radioButton name="assjtva" [value]="true" id="assjtva"
+                         [(ngModel)]="souscriptModel.assjtva"></p-radioButton>
+                         <label for="assjtva">Oui</label>
+                     </div>
+                 </div>
+                 <div class="col-12 md:col-6">
+                     <div class="field-radiobutton">
+                         <p-radioButton name="assjtva1" [value]="false" id="assjtva1"
+                         [(ngModel)]="souscriptModel.assjtva"></p-radioButton>
+                         <label for="assjtva1">Non</label>
+                     </div>
+                 </div>
+             </div>
+         </div>
+        </div>
+     </div>
+     <div class="col-12">
+        <div class="grid">
+         <div class="col-12 md:col-6">
+            <div class="field">
+                <label htmlFor="Nom">Nom</label>
+                <span class="p-float-label">
+                    <input type="text" id="Nom" pInputText [(ngModel)]="souscriptModel.nomassu">
+                    <label for="Nom">Nom</label>
+                </span>
+            </div>
+            <div class="field">
+                <label htmlFor="Postnom">Postnom</label>
+                <span class="p-float-label">
+                    <input type="text" id="Postnom" pInputText [(ngModel)]="souscriptModel.pstnassu">
+                    <label for="Postnom">Postnom</label>
+                </span>
+            </div>
+            <div class="field">
+                <label htmlFor="Prenom">Prénom</label>
+                <span class="p-float-label">
+                    <input type="text" id="Prenom" pInputText [(ngModel)]="souscriptModel.prenassu">
+                    <label for="Prenom">Prénom</label>
+                </span>
+            </div>
+            <label>Genre</label>
+             <div class="grid mt-2">
+                 <div class="col-12 md:col-6">
+                     <div class="field-radiobutton">
+                         <p-radioButton name="genre" value="M" id="genre"
+                         [(ngModel)]="souscriptModel.genrassu"></p-radioButton>
+                         <label for="genre">Homme</label>
+                     </div>
+                 </div>
+                 <div class="col-12 md:col-6">
+                     <div class="field-radiobutton">
+                         <p-radioButton name="genre" value="F" id="genre"
+                         [(ngModel)]="souscriptModel.genrassu"></p-radioButton>
+                         <label for="genre">Femme</label>
+                     </div>
+                 </div>
+             </div>
+             <div class="field mt-5">
+                <label htmlFor="profession">Profession</label>
+                <p-autoComplete [(ngModel)]="selectedProfession" [suggestions]="filteredProfession" (completeMethod)="filterProfession($event)" field="libprofession" [dropdown]="true">
+                </p-autoComplete>
+            </div>
+            <div class="field">
+                <label htmlFor="pays">Pays</label>
+                <p-autoComplete [(ngModel)]="selectedPays" [suggestions]="filteredPays" (completeMethod)="filterPays($event)" field="libpays" [dropdown]="true">
+                </p-autoComplete>
+            </div>
+        </div>
+        <div class="col-12 md:col-6">
+            <div class="field" *ngIf="!(selectedPays.pays_id=='CD' || selectedPays.pays_id=='')">
+                <label htmlFor="adetassu">Adresse à l'étranger</label>
+                <input pInputText id="adetassu" type="text" name="adetassu" [(ngModel)]="souscriptModel.adetassu"/>
+            </div>
+            <div class="field">
+                <label htmlFor="Province">Province</label>
+                <p-autoComplete [(ngModel)]="selectedProvince" [suggestions]="filteredProvince"
+                (completeMethod)="filterProvince($event)" field="province" [dropdown]="true" (click)="collectionVbyprov()">
+                </p-autoComplete>
+            </div>
+            <div class="field">
+                <label htmlFor="Commune">Commune/Teritoire</label>
+                <p-autoComplete [(ngModel)]="selectedCommune" [suggestions]="filteredCommune" (completeMethod)="filterCommune($event)" field="libville" [dropdown]="true">
+                </p-autoComplete>
+            </div>
+            <div class="field">
+                <label htmlFor="qrt">Quartier</label>
+                <span class="p-float-label">
+                    <input type="text" id="qrt" pInputText [(ngModel)]="souscriptModel.adqtassu">
+                    <label for="qrt">Quartier</label>
+                </span>
+            </div>
+            <div class="p-formgrid grid mt-2">
+                <div class="field col">
+                    <label htmlFor="Avenue">Avenue</label>
+                    <span class="p-float-label">
+                        <input type="text" id="Avenue" pInputText [(ngModel)]="souscriptModel.avenuassu">
+                        <label for="Avenue">Avenue</label>
+                    </span>
+                </div>
+                <div class="field col">
+                    <label htmlFor="Numero">Numero</label>
+                    <span class="p-float-label">
+                        <input type="text" id="Numero" pInputText [(ngModel)]="souscriptModel.adnuassu">
+                        <label for="Numero">Numero</label>
+                    </span>
+                </div>
+            </div>
+            <div class="field">
+                <label htmlFor="tel">Téléphone</label>
+                <span class="p-float-label">
+                    <input type="text" id="tel" pInputText [(ngModel)]="souscriptModel.telassu">
+                    <label for="tel">Téléphone</label>
+                </span>
+            </div>
+            <div class="field">
+                <label htmlFor="mail">E-mail</label>
+                <span class="p-float-label">
+                    <input type="text" id="mail" pInputText [(ngModel)]="souscriptModel.mailassu">
+                    <label for="mail">E-mail</label>
+                </span>
+            </div>
+        </div>
+        <div class="col-12 md:col-2">
+            <p-toast key="tst" [baseZIndex]="99999"></p-toast>
+            <button pButton pRipple type="button" label="Valider" class="p-button-rounded mr-2 mb-2" (click)="onUpdateSouscripteur()"></button>
+        </div>
+    </div>
+</div>
+</p-dialog>

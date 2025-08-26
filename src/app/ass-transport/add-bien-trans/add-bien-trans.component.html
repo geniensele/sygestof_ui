@@ -1,0 +1,378 @@
+<p-dialog  header="Ajouter bien" [modal]="true"
+    class="p-fluid">
+    <div class="col-12">
+        <p-steps [model]="routeItems" styleClass="mt-2" [readonly]="false" [activeIndex]="rowrouteItems"
+            (activeIndexChange)="selectedrouteItems($event)" style="cursor: pointer;"></p-steps>
+        <div class="col-12 md:col-12 mt-2 md:mt-0" *ngIf="rowrouteItems==0">
+            <div class="grid">
+                <div class="col-12 md:col-6">
+                    <div class="field">
+                        <label htmlFor="libnmachrd">Nature Marchandise</label>
+                        <p-autoComplete [(ngModel)]="selectedMarchandise" [suggestions]="filteredMarchandise"
+                            (completeMethod)="filterMarchandise($event)" field="libnmachrd" [dropdown]="true">
+                        </p-autoComplete>
+                    </div>
+                    <div class="grid formgrid">
+                        <div class="col-12 mb-2 lg:col-6 lg:mb-0">
+                            <label htmlFor="libemballage">Emballage</label>
+                            <p-autoComplete [(ngModel)]="selectedEmballage" [suggestions]="filteredEmballage"
+                                (completeMethod)="filterEmballage($event)" field="libemballage" [dropdown]="true">
+                            </p-autoComplete>
+                        </div>
+                        <div class="col-12 mb-2 lg:col-6 lg:mb-0">
+                            <label htmlFor="name1">Qte</label>
+                            <input  [(ngModel)]="newTransport.qtmachrd" pInputText id="name1" type="text" placeholder="0" />
+                        </div>
+                    </div>
+                    <div class="p-formgrid grid mt-2">
+                        <div class="field col">
+                            <label htmlFor="libunsta">Poids</label>
+                     <input [(ngModel)]="newTransport.poidmarc" type="text" pInputText placeholder="0">
+                        </div>
+                        <div class="field col">
+                            <label htmlFor="libunsta">Unité</label>
+                                <p-autoComplete [(ngModel)]="selectedPoids" [suggestions]="filteredPoids"
+                                    (completeMethod)="filterPoids($event)" field="libunsta" [dropdown]="true">
+                                </p-autoComplete>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label htmlFor="name1">Description</label>
+                        <textarea rows="5" cols="30" placeholder="Your Message" [(ngModel)]="newTransport.descmarc"
+                         pInputTextarea></textarea>
+                    </div>
+                </div>
+                <div class="col-12 md:col-6">
+                    <div class="field">
+                        <label htmlFor="name1">Document transport</label>
+                        <input [(ngModel)]="newTransport.doctrama" pInputText id="name1" type="text" placeholder="Document transport" />
+                    </div>
+                    <div class="field">
+                        <label htmlFor="name1">N° Commande</label>
+                        <input [(ngModel)]="newTransport.ncomarc" pInputText id="name1" type="text" placeholder="N° Commande" />
+                    </div>
+                    <div class="field">
+                        <label htmlFor="libpays">Pays de provenance</label>
+                        <p-autoComplete [(ngModel)]="selectedPays" [suggestions]="filteredPays"
+                            (completeMethod)="filterPays($event)" field="libpays" [dropdown]="true">
+                        </p-autoComplete>
+                    </div>
+                    <div class="field">
+                        <label htmlFor="province">Province de destination</label>
+                        <p-autoComplete [(ngModel)]="selectedProvince" [suggestions]="filteredProvince"
+                            (completeMethod)="filterProvince($event)" field="province" [dropdown]="true" (onSelect)="onchargeVille()">
+                        </p-autoComplete>
+                    </div>
+                    <div class="field">
+                        <label htmlFor="libville">Ville de destination</label>
+                        <p-autoComplete [(ngModel)]="selectedVille" [suggestions]="filteredVille"
+                            (completeMethod)="filterVille($event)" field="libville" [dropdown]="true">
+                        </p-autoComplete>
+                    </div>
+                    <label>Escale et/ ou transbordement</label>
+                    <div class="grid">
+                        <div class="col-12 md:col-4">
+                            <div class="field-radiobutton">
+                                <p-radioButton name="escale" [value]="true" [(ngModel)]="newTransport.escale"
+                                    id="escale1"></p-radioButton>
+                                <label for="escale1">OUI</label>
+                            </div>
+                        </div>
+                        <div class="col-12 md:col-4">
+                            <div class="field-radiobutton">
+                                <p-radioButton name="escale" [value]="false" [(ngModel)]="newTransport.escale"
+                                    id="escale2"></p-radioButton>
+                                <label for="escale2">NON</label>
+                            </div>
+                        </div>
+                    </div>
+                    <label>Sinistres importants au cours de trois dernières années</label>
+                    <div class="grid">
+                        <div class="col-12 md:col-4">
+                            <div class="field-radiobutton">
+                                <p-radioButton name="sinistre" [value]="true" [(ngModel)]="newTransport.sinistre"
+                                    id="sinistre1"></p-radioButton>
+                                <label for="sinistre1">OUI</label>
+                            </div>
+                        </div>
+                        <div class="col-12 md:col-4">
+                            <div class="field-radiobutton">
+                                <p-radioButton name="sinistre" [value]="false" [(ngModel)]="newTransport.sinistre"
+                                    id="sinistre2"></p-radioButton>
+                                <label for="sinistre2">NON</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 md:col-2">
+                    <button pButton pRipple type="button"
+                    label="Suivant" class="p-button-rounded mr-2 mb-2" (click)="changeStepSuiv()"></button>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-12 md:col-12 mt-2 md:mt-0" *ngIf="rowrouteItems==1">
+            <div class="grid">
+                <div class="col-12 md:col-6">
+                    <div class="field">
+                        <label>Date d'effet</label>
+                        <p-calendar [(ngModel)]="dateJour" dateFormat="dd.mm.yy" [showIcon]="true" inputId="icon"></p-calendar>
+                    </div>
+                    <div class="field">
+                        <label>Date d'échéance</label>
+                        <p-calendar [(ngModel)]="dateJour" dateFormat="dd.mm.yy" [showIcon]="true" inputId="icon"></p-calendar>
+                    </div>
+                    <div class="field">
+                        <label htmlFor="libtypemodi">Type Modification</label>
+                        <p-autoComplete [(ngModel)]="selectedtypeM" [suggestions]="filteredtypeM"
+                            (completeMethod)="filterTypeM($event)" field="libtypemodi" [dropdown]="true">
+                        </p-autoComplete>
+                    </div>
+                </div>
+                <div class="col-12 md:col-6">
+                    <div class="field">
+                        <label htmlFor="liboperation">Opération</label>
+                        <p-autoComplete [(ngModel)]="selectedOperation" [suggestions]="filteredOperation"
+                            (completeMethod)="filterOperation($event)" field="liboperation" [dropdown]="true">
+                        </p-autoComplete>
+                    </div>
+                    <div class="flied mt-5">
+                        <label>Ordre ou avis d'aliment</label>
+                        <div class="grid mt-2">
+                            <div class="col-12 md:col-4">
+                                <div class="field-radiobutton">
+                                    <p-radioButton name="_oravalim" value="oui" [(ngModel)]="newTransport.oravalim"
+                                        id="_oravalim1"></p-radioButton>
+                                    <label for="_oravalim1">OUI</label>
+                                </div>
+                            </div>
+                            <div class="col-12 md:col-4">
+                                <div class="field-radiobutton">
+                                    <p-radioButton name="_oravalim" value="non" [(ngModel)]="newTransport.oravalim"
+                                        id="_oravalim2"></p-radioButton>
+                                    <label for="_oravalim2">NON</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label htmlFor="_oravalim">N° Réf /avis d'aliment</label>
+                        <input pInputText id="name1" type="text" [(ngModel)]="newTransport.nroraval"
+                        placeholder="N° Réf /avis d'aliment" [readOnly]="newTransport.oravalim=='non'"/>
+                    </div>
+                    <div class="field">
+                        <label htmlFor="name1">Date ordre /Avis aliment</label>
+                        <p-calendar [(ngModel)]="newTransport.dtoraval" [readonlyInput]="newTransport.oravalim=='non'"
+                        dateFormat="dd.mm.yy" [showIcon]="true" inputId="icon"></p-calendar>
+                    </div>
+                </div>
+                <div class="col-12 md:col-2">
+                    <button pButton pRipple type="button"
+                    label="Retour" class="p-button-rounded mr-2 mb-2" (click)="changeStepRet()"></button>
+                    </div>
+                <div class="col-12 md:col-2">
+                    <button pButton pRipple type="button"
+                    label="Suivant" class="p-button-rounded mr-2 mb-2" (click)="changeStepSuiv()"></button>
+                    </div>
+
+            </div>
+        </div>
+        <div class="col-12 md:col-12 mt-2 md:mt-0" *ngIf="rowrouteItems==2">
+            <div class="grid">
+                <div class="col-12 md:col-6">
+                    <div class="field">
+                        <label htmlFor="libmoyentrans">Valeur marchandise</label>
+                        <div class="p-inputgroup">
+                            <input type="text" pInputText placeholder="0" [(ngModel)]="newTransport.vamaassu">
+                            <span class="p-inputgroup-addon" (click)="onTarification()">(USD)</span>
+                        </div>
+                    </div>
+                    <div class="field" *ngIf="selectedMoyenT.codemoyentrans!=1">
+                        <label htmlFor="libmoyentrans">Moyen de transport</label>
+                        <p-autoComplete [(ngModel)]="selectedMoyenT" [suggestions]="filteredMoyenT"
+                            (completeMethod)="filterMoyenTrans($event)"
+                            field="libmoyentrans" [dropdown]="true" (onSelect)="onTarification()">
+                        </p-autoComplete>
+                    </div>
+                    <div class="p-formgrid grid" *ngIf="selectedMoyenT.codemoyentrans==1">
+                        <div class="field col">
+                            <label htmlFor="libmoyentrans">Moyen de transport</label>
+                        <p-autoComplete [(ngModel)]="selectedMoyenT" [suggestions]="filteredMoyenT"
+                            (completeMethod)="filterMoyenTrans($event)" field="libmoyentrans" [dropdown]="true"
+                            (onSelect)="onTarification()">
+                        </p-autoComplete>
+                        </div>
+                        <div class="field col">
+                            <label htmlFor="viewValue">Age navire</label>
+                            <p-autoComplete [(ngModel)]="selectedAgeN" [suggestions]="filteredAgeN"
+                                (completeMethod)="filterAgeNavire($event)" field="viewValue" [dropdown]="true">
+                            </p-autoComplete>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label htmlFor="libmarchand">Type Marchandise</label>
+                        <p-autoComplete [(ngModel)]="selectedTypeM" [suggestions]="filteredTypeM"
+                            (completeMethod)="filterTypeMarc($event)" field="libmarchand" [dropdown]="true"
+                            (onSelect)="onTarification()">
+                        </p-autoComplete>
+                    </div>
+                    <div class="field">
+                        <label htmlFor="libtypetarif">Tarif</label>
+                        <p-autoComplete [(ngModel)]="selectedTarif" [suggestions]="filteredTarif"
+                            (completeMethod)="filterTarif($event)" field="libtypetarif" [dropdown]="true">
+                        </p-autoComplete>
+                    </div>
+                </div>
+                <div class="col-12 md:col-6">
+                    <div class="field">
+                        <label> -Insuffisance ou mauvaise qualité d’emballage - Mauvais état de la route</label>
+                        <div class="grid">
+                            <div class="col-12 md:col-4">
+                                <div class="field-checkbox">
+                                    <p-checkbox name="group1" [value]="true" [(ngModel)]="valprime_exep"
+                                        id="la" (onChange)="onTarification()"></p-checkbox>
+                                    <label for="la"></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label> Surprime exeptionnelle</label>
+                        <div class="grid">
+                            <div class="col-12 md:col-4">
+                                <div class="field-checkbox">
+                                    <p-checkbox name="group1" [value]="true" [(ngModel)]="valsurprime_exep"
+                                        id="la" (onChange)="onTarification()"></p-checkbox>
+                                    <label for="la"></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label> Transbordement</label>
+                        <div class="grid">
+                            <div class="col-12 md:col-4">
+                                <div class="field-checkbox">
+                                    <p-checkbox name="group1" [value]="true" [(ngModel)]="valtransbord"
+                                        id="la" (onChange)="onTarification()"></p-checkbox>
+                                    <label for="la"></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field" *ngIf="!valext_stockage.length">
+                        <label> Extension stockage</label>
+                        <div class="grid">
+                            <div class="col-12 md:col-4">
+                                <div class="field-checkbox">
+                                    <p-checkbox name="group111" [value]="true" [(ngModel)]="valext_stockage"
+                                        id="la" (onChange)="onTarification()"></p-checkbox>
+                                    <label for="la"></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-formgrid grid" *ngIf="valext_stockage.length">
+                        <div class="field col">
+                            <label> Extension stockage</label>
+                            <div class="grid">
+                                    <div class="field-checkbox">
+                                        <p-checkbox name="group1" [value]="true" [(ngModel)]="valext_stockage"
+                                            id="la" (onChange)="onTarification()"></p-checkbox>
+                                        <label for="la"></label>
+                                    </div>
+                            </div>
+                        </div>
+                        <div class="field col">
+                            <label htmlFor="viewValue">*</label>
+                                <p-autoComplete [(ngModel)]="selectedExtStocks" [suggestions]="filteredExtStocks"
+                                    (completeMethod)="filterExtStocks($event)" field="viewValue" [dropdown]="true">
+                                </p-autoComplete>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 md:col-12 mt-2 md:mt-0">
+                    <div class="grid">
+                        <div class="col-12 lg:col-4" *ngFor="let item of listTarification">
+                            <div class="flex-1">
+                                <div class="flex flex-column shadow-2 h-full border-round-lg overflow-hidden">
+                                    <div class="bg-primary py-4 px-2" style="height: 175px;">
+                                        <div class="flex justify-content-center flex-wrap gap-3 mb-0 align-items-center">
+                                            <div class="text-3xl font-bold text-center">
+                                                {{ item.type_garantie }}
+                                            </div>
+                                        <p class="text-1xl font-bold text-center m-0 line-height-0">
+                                            Montant de risque ordinaire
+                                        </p>
+                                            <div class="surface-0 py-1 border-round-lg flex justify-content-center align-items-center w-11rem bg-primary-reverse">
+                                                <span class="font-bold text-xl">
+                                                    {{ item.mtriordi | number: '1.2-2' }} USD</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1 border-round-lg border-noround-top surface-card py-3 px-3 flex flex-column">
+                                        <div class="flex-1 mb-3">
+                                            <ul class="list-none p-0 m-0">
+                                                <li class="flex align-items-center py-2">
+                                                    <i class="pi pi-check-circle text-primary mr-3"></i>
+                                                    <span class="text-700">Prime nette : {{ item.prime_base | number: '1.2-2' }} usd</span>
+                                                </li>
+                                                <li class="flex align-items-center py-2" *ngIf="valsurprime_exep.length">
+                                                    <i class="pi pi-check-circle text-primary mr-3"></i>
+                                                    <span class="text-700">Surprime exceptionnelle :
+                                                    {{ item.surprimeexep | number: '1.2-2' }} usd</span>
+                                                </li>
+                                                <li class="flex align-items-center py-2" *ngIf="valext_stockage.length">
+                                                    <i class="pi pi-check-circle text-primary mr-3"></i>
+                                                    <span class="text-700">Extension stockage :
+                                                        {{ item.extension_stockage | number: '1.5-5' }} usd
+                                                    </span>
+                                                </li>
+                                                <li class="flex align-items-center py-2">
+                                                    <i class="pi pi-check-circle text-primary mr-3"></i>
+                                                    <span class="text-700">Accessoire :
+                                                        {{ item.montantaccessoire | number: '1.2-2' }} usd
+                                                    </span>
+                                                </li>
+                                                <li class="flex align-items-center py-2" *ngIf="valtransbord.length">
+                                                    <i class="pi pi-check-circle text-primary mr-3"></i>
+                                                    <span class="text-700">Transbordement :
+                                                        {{ item.transbordement | number: '1.5-5' }} usd
+                                                    </span>
+                                                </li>
+                                                <li class="flex align-items-center py-2">
+                                                    <i class="pi pi-check-circle text-primary mr-3"></i>
+                                                    <span class="text-700">PN ACC :
+                                                        {{ item.primenette + item.montantaccessoire | number: '1.2-2' }} usd
+                                                    </span>
+                                                </li>
+                                                <li class="flex align-items-center py-2">
+                                                    <i class="pi pi-check-circle text-primary mr-3"></i>
+                                                    <span class="text-700">Tva :
+                                                        {{ item.tva | number: '1.2-2' }} usd
+                                                    </span>
+                                                </li>
+                                        </ul>
+                                        </div>
+                                        <button pButton pRipple class="text-center p-3" label="DEVIS" class="p-button-rounded mr-2 mb-2"
+                                         (click)="valider(item)"></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 md:col-2">
+                    <button pButton pRipple type="button"
+                    label="Retour" class="p-button-rounded mr-2 mb-2" (click)="changeStepRet()"></button>
+                    </div>
+                    <div class="col-12 md:col-2">
+                        <button pButton pRipple type="button"
+                        label="Valider" class="p-button-rounded mr-2 mb-2"></button>
+                    </div>
+            </div>
+        </div>
+    </div>
+</p-dialog>

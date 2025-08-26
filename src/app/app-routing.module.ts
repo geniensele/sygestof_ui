@@ -1,77 +1,61 @@
 import {RouterModule} from '@angular/router';
 import {NgModule} from '@angular/core';
-import {DashboardComponent} from './demo/view/dashboard.component';
-import {FormLayoutDemoComponent} from './demo/view/formlayoutdemo.component';
-import {FloatLabelDemoComponent} from './demo/view/floatlabeldemo.component';
-import {InvalidStateDemoComponent} from './demo/view/invalidstatedemo.component';
-import {PanelsDemoComponent} from './demo/view/panelsdemo.component';
-import {OverlaysDemoComponent} from './demo/view/overlaysdemo.component';
-import {MediaDemoComponent} from './demo/view/mediademo.component';
-import {MessagesDemoComponent} from './demo/view/messagesdemo.component';
-import {MiscDemoComponent} from './demo/view/miscdemo.component';
-import {EmptyDemoComponent} from './demo/view/emptydemo.component';
-import {ChartsDemoComponent} from './demo/view/chartsdemo.component';
-import {FileDemoComponent} from './demo/view/filedemo.component';
-import {DocumentationComponent} from './demo/view/documentation.component';
 import {AppMainComponent} from './app.main.component';
 import {AppNotfoundComponent} from './pages/app.notfound.component';
 import {AppErrorComponent} from './pages/app.error.component';
 import {AppAccessdeniedComponent} from './pages/app.accessdenied.component';
-import {AppLoginComponent} from './pages/app.login.component';
-import {InputDemoComponent} from './demo/view/inputdemo.component';
-import {ButtonDemoComponent} from './demo/view/buttondemo.component';
-import {TableDemoComponent} from './demo/view/tabledemo.component';
-import {ListDemoComponent} from './demo/view/listdemo.component';
-import {TreeDemoComponent} from './demo/view/treedemo.component';
-import {IconsComponent} from './utilities/icons.component';
-import {AppCrudComponent} from './pages/app.crud.component';
-import {AppCalendarComponent} from './pages/app.calendar.component';
-import {AppTimelineDemoComponent} from './pages/app.timelinedemo.component';
-import {AppInvoiceComponent} from './pages/app.invoice.component';
-import {AppHelpComponent} from './pages/app.help.component';
-import {BlocksComponent} from './blocks/blocks/blocks.component';
+import { ListarticlesComponent } from './components/parametre/articles/listarticles/listarticles.component';
+import { ListapprovisionComponent } from './components/parametre/approvisionement/listapprovision/listapprovision.component';
+import { ListfournisseurComponent } from './components/parametre/fournisseurs/listfournisseur/listfournisseur.component';
+import { ListcategorieComponent } from './components/parametre/categorie/listcategorie/listcategorie.component';
+import { ListmenuComponent } from './components/parametre/menus/listmenu/listmenu.component';
+import { AddapprovisionComponent } from './components/parametre/approvisionement/addapprovision/addapprovision.component';
+import { ListroleComponent } from './components/parametre/roles/listrole/listrole.component';
+import { ListutilisateurComponent } from './components/parametre/utilisateur/listutilisateur/listutilisateur.component';
+import { ListauthentificatComponent } from './components/parametre/authentification/listauthentificat/listauthentificat.component';
+import { ListclientComponent } from './components/parametre/clients/listclient/listclient.component';
+import { ListfactureComponent } from './components/parametre/facture/listfacture/listfacture.component';
+import { LoginComponent } from './pages/login/login.component';
 
 @NgModule({
     imports: [
-        RouterModule.forRoot([
-            {
-                path: '', component: AppMainComponent,
-                children: [
-                    {path: '', component: DashboardComponent},
-                    {path: 'uikit/formlayout', component: FormLayoutDemoComponent},
-                    {path: 'uikit/floatlabel', component: FloatLabelDemoComponent},
-                    {path: 'uikit/invalidstate', component: InvalidStateDemoComponent},
-                    {path: 'uikit/input', component: InputDemoComponent},
-                    {path: 'uikit/button', component: ButtonDemoComponent},
-                    {path: 'uikit/table', component: TableDemoComponent},
-                    {path: 'uikit/list', component: ListDemoComponent},
-                    {path: 'uikit/tree', component: TreeDemoComponent},
-                    {path: 'uikit/panel', component: PanelsDemoComponent},
-                    {path: 'uikit/overlay', component: OverlaysDemoComponent},
-                    {path: 'uikit/menu', loadChildren: () => import('./demo/view/menus/menus.module').then(m => m.MenusModule)},
-                    {path: 'uikit/media', component: MediaDemoComponent},
-                    {path: 'uikit/message', component: MessagesDemoComponent},
-                    {path: 'uikit/misc', component: MiscDemoComponent},
-                    {path: 'uikit/charts', component: ChartsDemoComponent},
-                    {path: 'uikit/file', component: FileDemoComponent},
-                    {path: 'utilities/icons', component: IconsComponent},
-                    {path: 'pages/crud', component: AppCrudComponent},
-                    {path: 'pages/calendar', component: AppCalendarComponent},
-                    {path: 'pages/timeline', component: AppTimelineDemoComponent},
-                    {path: 'pages/invoice', component: AppInvoiceComponent},
-                    {path: 'pages/help', component: AppHelpComponent},
-                    {path: 'pages/empty', component: EmptyDemoComponent},
-                    {path: 'documentation', component: DocumentationComponent},
-                    {path: 'blocks', component: BlocksComponent},
-                ]
-            },
-            {path: 'error', component: AppErrorComponent},
-            {path: 'access', component: AppAccessdeniedComponent},
-            {path: 'notfound', component: AppNotfoundComponent},
-            {path: 'login', component: AppLoginComponent},
-            {path: '**', redirectTo: '/notfound'},
-        ], {scrollPositionRestoration: 'enabled'})
-    ],
+       RouterModule.forRoot([
+  // Redirection par défaut vers la page de login
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
+
+  // Page de login indépendante
+  { path: 'login', component: LoginComponent },
+
+  // Layout principal (après login)
+  {
+    path: '', component: AppMainComponent,
+    children: [
+      { path: 'listarticles', component: ListarticlesComponent },
+      { path: 'listapprovis', component: ListapprovisionComponent },
+      { path: 'listfsseur', component: ListfournisseurComponent },
+      { path: 'listcategori', component: ListcategorieComponent },
+      { path: 'listmenu', component: ListmenuComponent },
+      { path: 'addapprov', component: AddapprovisionComponent },
+      { path: 'listrole', component: ListroleComponent },
+      { path: 'listutilisateur', component: ListutilisateurComponent },
+      { path: 'listauthentificat', component: ListauthentificatComponent },
+      { path: 'listclient', component: ListclientComponent },
+      { path: 'listfacture', component: ListfactureComponent },
+      {
+        path: 'assu-Faculte',
+        loadChildren: () =>
+          import('./assu-facultes/ass-facultes.routing.module').then(m => m.AssuFacultesRoutingModule)
+      }
+    ]
+  },
+
+  // Pages d'erreur
+  { path: 'error', component: AppErrorComponent },
+  { path: 'access', component: AppAccessdeniedComponent },
+  { path: 'notfound', component: AppNotfoundComponent },
+
+])
+],
     exports: [RouterModule]
 })
 export class AppRoutingModule {

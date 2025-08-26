@@ -1,0 +1,227 @@
+<div class="card">
+    <div class="grid formgrid p-fluid">
+        <div class="col-6 col-offset-3">
+   <p-selectButton [options]="paymentOptions" [(ngModel)]="valSelect" optionLabel="name" (click)="changeSelected()"></p-selectButton>
+   <div class="grid mt-4" *ngIf="optionSelected1">
+    <div class="col-12 md:col-6">
+        <div class="field">
+            <label htmlFor="nomassu">Nom</label>
+            <input pInputText id="nomassu" type="text" name="nomassu" [(ngModel)]="newTransport.nomassu"/>
+        </div>
+        <div class="field">
+            <label htmlFor="pstnassu">Postnom</label>
+            <input pInputText id="pstnassu" type="text" name="pstnassu" [(ngModel)]="newTransport.pstnassu"/>
+        </div>
+        <div class="field">
+            <label htmlFor="prenassu">Prenom</label>
+            <input pInputText id="prenassu" type="text" name="prenassu" [(ngModel)]="newTransport.prenassu"/>
+        </div>
+       <div class="field mb-3 mt-4" style="margin-top: 25.1px !important;">
+        <h6>Genre</h6>
+        <div class="grid ">
+            <div class="col-12 md:col-4">
+                <div class="field-radiobutton">
+                    <p-radioButton name="genrassu1" value="M" [(ngModel)]="newTransport.genrassu" id="genrassu1"></p-radioButton>
+                    <label for="genrassu1">Masculin</label>
+                </div>
+            </div>
+            <div class="col-12 md:col-4">
+                <div class="field-radiobutton">
+                    <p-radioButton name="genrassu2" value="F" [(ngModel)]="newTransport.genrassu"
+                                   id="genrassu2"></p-radioButton>
+                    <label for="genrassu2">Feminin</label>
+                </div>
+            </div>
+        </div>
+       </div>
+        <div class="field mt-5">
+            <label htmlFor="profession">Profession</label>
+            <p-autoComplete [(ngModel)]="selectedProfession" [suggestions]="filteredProfession" (completeMethod)="filterProfession($event)" field="libprofession" [dropdown]="true">
+            </p-autoComplete>
+        </div>
+        <div class="field">
+            <label htmlFor="pays">Pays</label>
+            <p-autoComplete [(ngModel)]="selectedPays" [suggestions]="filteredPays" (completeMethod)="filterPays($event)" field="libpays" [dropdown]="true">
+            </p-autoComplete>
+        </div>
+</div>
+<div class="col-12 md:col-6">
+    <div class="field" *ngIf="!(selectedPays.pays_id=='CD' || selectedPays.pays_id=='')">
+        <label htmlFor="adetassu">Adresse à l'étranger</label>
+        <input pInputText id="adetassu" type="text" name="adetassu" [(ngModel)]="newTransport.adetassu"/>
+    </div>
+    <div class="field">
+        <label htmlFor="Province">Province</label>
+        <p-autoComplete [(ngModel)]="selectedProvince" [suggestions]="filteredProvince"
+        (completeMethod)="filterProvince($event)" field="province" [dropdown]="true" (onSelect)="collectionVbyprov()">
+        </p-autoComplete>
+    </div>
+    <div class="field">
+        <label htmlFor="Commune">Commune/Teritoire</label>
+        <p-autoComplete [(ngModel)]="selectedCommune" [suggestions]="filteredCommune" (completeMethod)="filterCommune($event)" field="libville" [dropdown]="true">
+        </p-autoComplete>
+    </div>
+    <div class="field">
+        <label htmlFor="adqtassu">Quartier</label>
+        <input pInputText id="adqtassu" type="text" name="adqtassu" [(ngModel)]="newTransport.adqtassu"/>
+    </div>
+    <div class="grid formgrid">
+        <div class="field md:col-6">
+            <label htmlFor="Avenue">Avenue</label>
+            <label htmlFor="Avenue" class="p-sr-only">Avenue</label>
+            <input pInputText id="Avenue" type="text" placeholder="Avenue" name="Avenue"
+            [(ngModel)]="newTransport.avenuassu"/>
+        </div>
+        <div class="field md:col-6">
+            <label htmlFor="Numero">Numero</label>
+            <label htmlFor="Numero" class="p-sr-only">Numero</label>
+            <input pInputText id="Numero" type="text" placeholder="Numero" name="Numero"
+            [(ngModel)]="newTransport.adnuassu"/>
+        </div>
+    </div>
+    <div class="field">
+        <label htmlFor="tel">Téléphone</label>
+        <input pInputText id="tel" type="text" name="tel" [(ngModel)]="newTransport.telassu"/>
+    </div>
+    <div class="field">
+        <label htmlFor="mail">E-mail</label>
+        <input pInputText id="mail" type="text" name="mail" [(ngModel)]="newTransport.mailassu"/>
+    </div>
+</div>
+<div class="col-12 md:col-2">
+    <button pButton pRipple type="button" label="Valider"
+    class="p-button-rounded mr-2 mb-2" (click)="onsaveSouscripteur()"></button>
+</div>
+
+</div>
+<div class="grid mt-4" *ngIf="optionSelected2">
+
+    <div class="col-12 md:col-6">
+        <div class="field">
+            <label htmlFor="desoassu">Dénomination</label>
+            <input pInputText id="desoassu" type="text" name="desoassu" [(ngModel)]="newTransport.desoassu"/>
+        </div>
+        <div class="field">
+            <label htmlFor="rccmassu">N°RCCM</label>
+            <input pInputText id="rccmassu" type="text" name="rccmassu" [(ngModel)]="newTransport.rccmassu"/>
+        </div>
+</div>
+
+<div class="col-12 md:col-6">
+    <div class="field">
+        <label htmlFor="nifassu">NIF</label>
+        <input pInputText id="nifassu" type="text" name="nifassu" [(ngModel)]="newTransport.nifassu"/>
+    </div>
+   <div class="field mb-3 mt-4" style="margin-top: 25.1px !important;">
+    <h6>Assujetti TVA</h6>
+    <div class="grid ">
+        <div class="col-12 md:col-4">
+            <div class="field-radiobutton">
+                <p-radioButton name="assjtva1" value="true" id="assjtva1"
+                [(ngModel)]="newTransport.assjtva"></p-radioButton>
+                <label for="assjtva1">OUI</label>
+            </div>
+        </div>
+        <div class="col-12 md:col-4">
+            <div class="field-radiobutton">
+                <p-radioButton value="false" id="assjtva2" name="assjtva2"
+                [(ngModel)]="newTransport.assjtva"></p-radioButton>
+                <label for="assjtva2">NON</label>
+            </div>
+        </div>
+    </div>
+   </div>
+</div>
+
+<div class="col-12 md:col-6">
+    <div class="field">
+        <label htmlFor="nomassu">Nom</label>
+        <input pInputText id="nomassu" type="text" name="nomassu" [(ngModel)]="newTransport.nomassu"/>
+    </div>
+    <div class="field">
+        <label htmlFor="pstnassu">Postnom</label>
+        <input pInputText id="pstnassu" type="text" name="pstnassu" [(ngModel)]="newTransport.pstnassu"/>
+    </div>
+    <div class="field">
+        <label htmlFor="prenassu">Prenom</label>
+        <input pInputText id="prenassu" type="text" name="prenassu" [(ngModel)]="newTransport.prenassu"/>
+    </div>
+   <div class="field mb-3 mt-4" style="margin-top: 25.1px !important;">
+    <h6>Genre</h6>
+    <div class="grid ">
+        <div class="col-12 md:col-4">
+            <div class="field-radiobutton">
+                <p-radioButton name="genrassu1" value="M" [(ngModel)]="newTransport.genrassu" id="genrassu1"></p-radioButton>
+                <label for="genrassu1">Masculin</label>
+            </div>
+        </div>
+        <div class="col-12 md:col-4">
+            <div class="field-radiobutton">
+                <p-radioButton name="genrassu2" value="F" [(ngModel)]="newTransport.genrassu"
+                               id="genrassu2"></p-radioButton>
+                <label for="genrassu2">Feminin</label>
+            </div>
+        </div>
+    </div>
+   </div>
+    <div class="field mt-5">
+        <label htmlFor="profession">Profession</label>
+        <p-autoComplete [(ngModel)]="selectedProfession" [suggestions]="filteredProfession" (completeMethod)="filterProfession($event)" field="libprofession" [dropdown]="true">
+        </p-autoComplete>
+    </div>
+    <div class="field">
+        <label htmlFor="pays">Pays</label>
+        <p-autoComplete [(ngModel)]="selectedPays" [suggestions]="filteredPays" (completeMethod)="filterPays($event)" field="libpays" [dropdown]="true">
+        </p-autoComplete>
+    </div>
+</div>
+<div class="col-12 md:col-6">
+<div class="field" *ngIf="!(selectedPays.pays_id=='CD' || selectedPays.pays_id=='')">
+    <label htmlFor="adetassu">Adresse à l'étranger</label>
+    <input pInputText id="adetassu" type="text" name="adetassu" [(ngModel)]="newTransport.adetassu"/>
+</div>
+<div class="field">
+    <label htmlFor="Province">Province</label>
+    <p-autoComplete [(ngModel)]="selectedProvince" [suggestions]="filteredProvince"
+    (completeMethod)="filterProvince($event)" field="province" [dropdown]="true" (onSelect)="collectionVbyprov()">
+    </p-autoComplete>
+</div>
+<div class="field">
+    <label htmlFor="Commune">Commune/Teritoire</label>
+    <p-autoComplete [(ngModel)]="selectedCommune" [suggestions]="filteredCommune" (completeMethod)="filterCommune($event)" field="libville" [dropdown]="true">
+    </p-autoComplete>
+</div>
+<div class="field">
+    <label htmlFor="adqtassu">Quartier</label>
+    <input pInputText id="adqtassu" type="text" name="adqtassu" [(ngModel)]="newTransport.adqtassu"/>
+</div>
+<div class="grid formgrid">
+    <div class="field md:col-6">
+        <label htmlFor="Avenue">Avenue</label>
+        <label htmlFor="Avenue" class="p-sr-only">Avenue</label>
+        <input pInputText id="Avenue" type="text" placeholder="Avenue" name="Avenue"
+        [(ngModel)]="newTransport.avenuassu"/>
+    </div>
+    <div class="field md:col-6">
+        <label htmlFor="Numero">Numero</label>
+        <label htmlFor="Numero" class="p-sr-only">Numero</label>
+        <input pInputText id="Numero" type="text" placeholder="Numero" name="Numero"
+        [(ngModel)]="newTransport.adnuassu"/>
+    </div>
+</div>
+<div class="field">
+    <label htmlFor="tel">Téléphone</label>
+    <input pInputText id="tel" type="text" name="tel" [(ngModel)]="newTransport.telassu"/>
+</div>
+<div class="field">
+    <label htmlFor="mail">E-mail</label>
+    <input pInputText id="mail" type="text" name="mail" [(ngModel)]="newTransport.mailassu"/>
+</div>
+</div>
+<div class="col-12 md:col-2">
+    <button pButton pRipple type="button" label="Valider" class="p-button-rounded mr-2 mb-2" (click)="onsaveSouscripteurMoral()"></button>
+</div>
+</div>
+</div>
+</div>
+</div>

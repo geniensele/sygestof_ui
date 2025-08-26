@@ -1,0 +1,370 @@
+<p-dialog  [style]="{width: '1000px'}" header="Ajouter bien" [modal]="true"
+    class="p-fluid">
+    <div class="col-12">
+        <p-steps [model]="routeItems" styleClass="mt-2" [readonly]="false" [activeIndex]="rowrouteItems"
+             style="cursor: pointer;"></p-steps>
+        <div class="col-12 md:col-12 mt-2 md:mt-0" *ngIf="rowrouteItems==0">
+            <div class="grid">
+                <div class="col-12 md:col-6 mt-2">
+                    <div class="field">
+                        <label htmlFor="typevehicule">Type véhicule</label>
+                        <p-autoComplete [(ngModel)]="selectedTypeVehi" [suggestions]="filteredTypeVehi"
+                            (completeMethod)="filterTypeVehi($event)" field="typevehicule" [dropdown]="true"
+                            (click)="onselectedTypeVehicule()">
+                        </p-autoComplete>
+                    </div>
+                    <div class="field">
+                        <label htmlFor="marques">Marque véhicule</label>
+                        <p-autoComplete [(ngModel)]="selectedMarcVehi" [suggestions]="filteredMarcVehi"
+                            (completeMethod)="filterMarcVehi($event)" (click)="onselectedMarqueVehicule()"
+                            field="marques" [dropdown]="true">
+                        </p-autoComplete>
+                    </div>
+                    <div class="field">
+                        <label htmlFor="modeles">Modele véhicule</label>
+                        <p-autoComplete [(ngModel)]="selectedModVehi" [suggestions]="filteredModVehi"
+                            (completeMethod)="filterModVehi($event)" field="modeles" [dropdown]="true">
+                        </p-autoComplete>
+                    </div>
+                    <div class="grid formgrid">
+                        <div class="field md:col-6">
+                            <label htmlFor="puisFis">Puis. fiscale</label>
+                            <span class="p-float-label">
+                                <input type="text" id="puisfisc" pInputText [(ngModel)]="AutoModel.puisfiscale">
+                                <label for="puisfisc">Puis. fiscale</label>
+                            </span>
+                        </div>
+                        <div class="field md:col-6">
+                            <label htmlFor="Cylindre">Cylindre</label>
+                            <span class="p-float-label">
+                                <input type="text" id="Cylindre" pInputText [(ngModel)]="AutoModel.nbrcylindre">
+                                <label for="Cylindre">Cylindre</label>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="grid formgrid">
+                        <div class="field md:col-6">
+                            <label htmlFor="anneefab">Année de fab</label>
+                            <span class="p-float-label">
+                                <input type="text" id="anneefab" pInputText [(ngModel)]="AutoModel.anneefab">
+                                <label for="anneefab">Année de fab</label>
+                            </span>
+                        </div>
+                        <div class="field md:col-6">
+                            <label htmlFor="Plaque">Plaque</label>
+                            <span class="p-float-label">
+                                <input type="text" id="Plaque" pInputText [(ngModel)]="AutoModel.nimmatrivehi">
+                                <label for="Plaque">Plaque</label>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 md:col-6">
+                    <div class="grid formgrid">
+                        <div class="field md:col-4">
+                            <label htmlFor="Poids">Poids</label>
+                            <span class="p-float-label">
+                                <input type="text" id="Poids" pInputText [(ngModel)]="AutoModel.poidvehi">
+                                <label for="Poids">Poids</label>
+                            </span>
+                        </div>
+                        <div class="field md:col-4">
+                            <label htmlFor="libunsta">Unité</label>
+                            <p-autoComplete [(ngModel)]="selectedUnite" [suggestions]="filteredUnite"
+                                (completeMethod)="filterUnite($event)" field="libunsta" [dropdown]="true">
+                            </p-autoComplete>
+                        </div>
+                        <div class="field md:col-4">
+                            <label htmlFor="Tonnage">Tonnage</label>
+                            <span class="p-float-label">
+                                <input type="text" id="Tonnage" pInputText [(ngModel)]="AutoModel.tonnage">
+                                <label for="Tonnage">Tonnage</label>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label htmlFor="Datemisecir">Date mise en cir</label>
+                        <span class="p-float-label">
+                            <p-calendar inputId="Datemisecir" [showIcon]="true" [(ngModel)]="AutoModel.dtcirculation"></p-calendar>
+                            <label for="Datemisecir">Date mise en cir</label>
+                        </span>
+                    </div>
+                    <div class="field">
+                        <label htmlFor="Moteur">N° Moteur</label>
+                        <span class="p-float-label">
+                            <input type="text" id="Moteur" pInputText [(ngModel)]="AutoModel.nmoteurvehi">
+                            <label for="Moteur">N° Moteur</label>
+                        </span>
+                    </div>
+                    <div class="field">
+                        <label htmlFor="Chassis">N° Chassîs</label>
+                        <span class="p-float-label">
+                            <input type="text" id="Chassis" pInputText [(ngModel)]="AutoModel.nchassisvehi">
+                            <label for="Chassis">N° Chassîs</label>
+                        </span>
+                    </div>
+                    <div class="field">
+                        <label htmlFor="Siege">Nbr. Siege</label>
+                        <span class="p-float-label">
+                            <input type="text" id="Siege" pInputText [(ngModel)]="AutoModel.nbrsiege">
+                            <label for="Siege">Nbr. Siege</label>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-12 md:col-6">
+                    <button pButton pRipple type="button" style="float: right;" label="Suivant"
+                        class="p-button-rounded mr-2 mb-2" (click)="changeStepSuiv()"></button>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 md:col-12 mt-2 md:mt-0" *ngIf="rowrouteItems==1">
+            <div class="grid">
+                <div class="col-12 md:col-6">
+                    <label>Remorque</label>
+                    <div class="grid">
+                        <div class="col-12 md:col-6">
+                            <div class="field-radiobutton">
+                                <p-radioButton name="remorq" [value]="true" [(ngModel)]="AutoModel.remorque"
+                                    (click)="onremrq()" id="city1"></p-radioButton>
+                                <label for="remorq">Oui</label>
+                            </div>
+                        </div>
+                        <div class="col-12 md:col-6">
+                            <div class="field-radiobutton">
+                                <p-radioButton name="remorq1" [value]="false" [(ngModel)]="AutoModel.remorque"
+                                    (click)="onremrq()" id="remorq1"></p-radioButton>
+                                <label for="city2">Non</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 md:col-6">
+                </div>
+                <div class="col-12 md:col-6">
+                    <div class="field">
+                        <label htmlFor="viewValue">Type</label>
+                        <p-autoComplete [(ngModel)]="selectedRemorque" [suggestions]="filteredRemorque"
+                            (completeMethod)="filterRemorq($event)" field="viewValue" [dropdown]="true">
+                        </p-autoComplete>
+                    </div>
+                    <div class="field">
+                        <label htmlFor="typevehicule">Modele</label>
+                        <p-autoComplete [(ngModel)]="selectedRemorque" [suggestions]="filteredRemorque"
+                            (completeMethod)="filterRemorq($event)" field="viewValue" [dropdown]="true">
+                        </p-autoComplete>
+                    </div>
+                </div>
+                <div class="col-12 md:col-6">
+                    <div class="field">
+                        <label htmlFor="Immatriculation">Immatriculation</label>
+                        <span class="p-float-label">
+                            <input type="text" id="Immatriculation" pInputText [(ngModel)]="AutoModel.nimmatriremorque">
+                            <label for="Immatriculation">Immatriculation</label>
+                        </span>
+                    </div>
+                    <div class="field">
+                        <label htmlFor="Chassis">N° Chassîs</label>
+                        <span class="p-float-label">
+                            <input type="text" id="Chassis" pInputText [(ngModel)]="AutoModel.nchassisremorque">
+                            <label for="Chassis">N° Chassîs</label>
+                        </span>
+                    </div>
+                </div>
+                <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
+
+                    <button pButton pRipple type="button" label="Retour" class="p-button-rounded mr-2 mb-2"
+                        (click)="changeStepRet()"></button>
+                    <button pButton pRipple type="button" label="Suivant" class="p-button-rounded mr-2 mb-2"
+                        (click)="changeStepSuiv()"></button>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 md:col-12 mt-2 md:mt-0" *ngIf="rowrouteItems==2">
+            <div class="grid">
+                <div class="col-12 md:col-6">
+                    <div class="field">
+                        <label htmlFor="dteEffet">Date d'effet</label>
+                        <span class="p-float-label">
+                            <p-calendar inputId="dteEffet" [showIcon]="true" [(ngModel)]="AutoModel.dtdbcouv"></p-calendar>
+                            <label for="dteEffet">Date d'effet</label>
+                        </span>
+                    </div>
+                    <div class="field">
+                        <label htmlFor="dteEche">Date d'échéance</label>
+                        <span class="p-float-label">
+                            <p-calendar inputId="dteEche" [showIcon]="true" [(ngModel)]="AutoModel.dtficouve"></p-calendar>
+                            <label for="dteEche">Date d'échéance</label>
+                        </span>
+                    </div>
+                    <div class="field">
+                        <label htmlFor="usagevehi">Valeur Véhicule</label>
+                        <div class="p-inputgroup">
+                            <input type="text" pInputText placeholder="0" [(ngModel)]="AutoModel.valeurvehiassu">
+                            <span class="p-inputgroup-addon">(USD)</span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label htmlFor="libelle">Usage Véhicule</label>
+                        <p-autoComplete [(ngModel)]="selectedUsageVehi" [suggestions]="filteredUsageVehi"
+                            (completeMethod)="filterModUsageVehi($event)" (onSelect)="onSelectedUsagevehicule()"
+                            field="libelle" [dropdown]="true">
+                        </p-autoComplete>
+                    </div>
+                    <label>Assurance frontière</label>
+                    <div class="grid">
+                        <div class="col-12 md:col-6">
+                            <div class="field-radiobutton">
+                                <p-radioButton name="remorq" [value]="true" [(ngModel)]="AutoModel.assufrontiere"
+                                    id="city1"></p-radioButton>
+                                <label for="remorq">Oui</label>
+                            </div>
+                        </div>
+                        <div class="col-12 md:col-6">
+                            <div class="field-radiobutton">
+                                <p-radioButton name="remorq1" [value]="false" [(ngModel)]="AutoModel.assufrontiere"
+                                    id="remorq1"></p-radioButton>
+                                <label for="city2">Non</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 md:col-6">
+                    <label>Type garentie</label>
+                    <div class="col-12 md:col-4">
+                        <div class="field-checkbox">
+                            <p-checkbox name="code_typegarantie" [value]="true" [(ngModel)]="valCheck"
+                                (onChange)="OnSelectedCheck()" id="code_typegarantie"></p-checkbox>
+                            <label for="code_typegarantie">Tous risques</label>
+                        </div>
+                    </div>
+                    <label>Autres</label>
+                    <div class="col-12 md:col-4">
+                        <div class="field-checkbox">
+                            <p-checkbox name="dm" [value]="true" [(ngModel)]="valCheckdm"
+                                id="dm"></p-checkbox>
+                            <label for="dm">Dégâts Matériels</label>
+                        </div>
+                    </div>
+                    <div class="col-12 md:col-4">
+                        <div class="field-checkbox">
+                            <p-checkbox name="inc" [value]="true" [(ngModel)]="valCheckinc"
+                                id="inc"></p-checkbox>
+                            <label for="inc">Incendie</label>
+                        </div>
+                    </div>
+                    <div class="col-12 md:col-4">
+                        <div class="field-checkbox">
+                            <p-checkbox name="vol" [value]="true" [(ngModel)]="valCheckvol"
+                                id="vol"></p-checkbox>
+                            <label for="vol">Vol</label>
+                        </div>
+                    </div>
+                    <div class="col-12 md:col-4">
+                        <div class="field-checkbox">
+                            <p-checkbox name="bdg" [value]="true" [(ngModel)]="valCheckbdg"
+                                id="bdg"></p-checkbox>
+                            <label for="bdg">Bris de glaces</label>
+                        </div>
+                    </div>
+                    <div class="col-12 md:col-4">
+                        <div class="field-checkbox">
+                            <p-checkbox name="ioa" [value]="true" [(ngModel)]="valCheckioa"
+                                id="ioa"></p-checkbox>
+                            <label for="ioa">IOA</label>
+                        </div>
+                    </div>
+                    <div class="field" *ngIf="valCheckioa.length">
+                        <label htmlFor="usagevehi">Nbrs de siège IOA</label>
+                        <div class="p-inputgroup">
+                            <input type="text" pInputText placeholder="0" [(ngModel)]="AutoModel.nbrsiege_ioa">
+                            <span class="p-inputgroup-addon">(20USD)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 md:col-12 mt-2 md:mt-0">
+                    <div class="grid">
+                        <div class="col-12 lg:col-4" *ngFor="let item of listTarification">
+                            <div class="flex-1">
+                                <div class="flex flex-column shadow-2 h-full border-round-lg overflow-hidden">
+                                    <div class="bg-primary py-4 px-2" style="height: 185px;">
+                                        <div class="flex justify-content-center flex-wrap gap-3 mb-0 align-items-center">
+                                            <div *ngIf="item.promotion" class="text-3xl font-bold text-center">
+                                                Promotion: {{item.promotion }}
+                                            </div>
+                                            <p class="text-2xl font-bold text-center m-0 line-height-0">
+                                                Montant total
+                                            </p>
+                                            <div
+                                                class="surface-0 py-1 border-round-lg flex justify-content-center align-items-center w-11rem bg-primary-reverse">
+                                                <span class="font-bold text-xl">{{ item.tt_prime_nette | number: '1.2-2' }} USD</span>
+                                            </div>
+                                        <p *ngIf="!AutoModel.assufrontiere" class="text-2xl font-bold text-center m-0 line-height-0">
+                                            Durée: {{ item.policeCterme }} mois
+                                        </p>
+                                        <p *ngIf="AutoModel.assufrontiere" class="text-2xl font-bold text-center m-0 line-height-0">
+                                            Durée: {{ item.policeCterme }} jours
+                                        </p>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1 border-round-lg border-noround-top surface-card py-3 px-3 flex flex-column">
+                                        <div class="flex-1 mb-3">
+                                            <ul class="list-none p-0 m-0">
+                                                <li class="flex align-items-center py-2">
+                                                    <i class="pi pi-check-circle text-primary mr-3"></i>
+                                                    <span class="text-700">Responsabilité civile (RC): {{ item.val_rc | number: '1.2-2' }} usd </span>
+                                                </li>
+                                                <li class="flex align-items-center py-2" *ngIf="valCheckdm.length">
+                                                    <i class="pi pi-check-circle text-primary mr-3"></i>
+                                                    <span class="text-700">Dégâts matériels : {{ item.val_dm | number: '1.2-2' }} usd </span>
+                                                </li>
+                                                <li class="flex align-items-center py-2" *ngIf="valCheckvol.length">
+                                                    <i class="pi pi-check-circle text-primary mr-3"></i>
+                                                    <span class="text-700">Vol : {{ item.val_vol | number: '1.2-2' }} usd</span>
+                                                </li>
+                                                <li class="flex align-items-center py-2" *ngIf="valCheckbdg.length">
+                                                    <i class="pi pi-check-circle text-primary mr-3"></i>
+                                                    <span class="text-700">Bris de glaces : {{ item.val_bdg | number: '1.2-2' }} usd </span>
+                                                </li>
+                                                <li class="flex align-items-center py-2" *ngIf="valCheckinc.length">
+                                                    <i class="pi pi-check-circle text-primary mr-3"></i>
+                                                    <span class="text-700">Incendie : {{ item.val_inc | number: '1.2-2' }} usd </span>
+                                                </li>
+                                                <li class="flex align-items-center py-2">
+                                                    <i class="pi pi-check-circle text-primary mr-3"></i>
+                                                    <span class="text-700">Prime nette : {{ item.prime_nette | number: '1.2-2' }} usd </span>
+                                                </li>
+                                                <li class="flex align-items-center py-2">
+                                                    <i class="pi pi-check-circle text-primary mr-3"></i>
+                                                    <span class="text-700">Accessoire : {{item.fraisacc | number: '1.2-2' }} usd </span>
+                                                </li>
+                                                <li class="flex align-items-center py-2" *ngIf="AutoModel.remorque" >
+                                                    <i class="pi pi-check-circle text-primary mr-3"></i>
+                                                    <span class="text-700">Remorque : {{ item.val_remorque | number: '1.2-2' }} usd </span>
+                                                </li>
+                                                <li class="flex align-items-center py-2" *ngIf="valCheckioa.length">
+                                                    <i class="pi pi-check-circle text-primary mr-3"></i>
+                                                    <span class="text-700">IOA :  {{ item.val_ioa || 0 | number: '1.2-2' }} usd </span>
+                                                </li>
+                                                <li class="flex align-items-center py-2">
+                                                    <i class="pi pi-check-circle text-primary mr-3"></i>
+                                                    <span class="text-700">Tva : {{item.tvajoute | number: '1.2-2' }} usd</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <p-toast key="tst" [baseZIndex]="99999"></p-toast>
+                                        <button pButton pRipple class="text-center p-3" label="DEVIS"
+                                            class="p-button-rounded mr-2 mb-2" (click)="valider(item)"></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
+                    <button pButton pRipple type="button" label="Retour" class="p-button-rounded mr-2 mb-2"
+                        (click)="changeStepRet()"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</p-dialog>

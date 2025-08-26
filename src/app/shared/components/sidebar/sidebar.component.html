@@ -1,0 +1,58 @@
+<nav id="sidebar" class="sidebar js-sidebar">
+  <div class="sidebar-content js-simplebar">
+    <a class="sidebar-brand" href="/" style="padding: 5px 0 5px 15px;">
+      <span class="align-middle">
+          <img src="assets/adminkit-dev/img/logo_sonas.png" alt="..." class="img-fluid"
+            width="76" height="91"  style="margin-bottom: -25px;" />
+      </span>
+    </a>
+    
+    <ul class="sidebar-nav">
+
+      <li class="sidebar-header">
+        Pages
+      </li>
+
+      <li class="sidebar-item" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        <a class="sidebar-link" [routerLink]="['/']">
+          <i class="align-middle" data-feather="sliders"></i> <span class="align-middle">Accueil</span>
+        </a>
+      </li>
+
+      <li class="sidebar-header" *ngIf="menuAssurance.length">
+        Nos assurances
+      </li>
+
+      <li class="sidebar-item" routerLinkActive="active" *ngFor="let menu of menuAssurance">
+        <a class="sidebar-link" [routerLink]="[onRoutes(menu.route)]">
+          <img src="{{menu.image}}" height="24" width="24" alt="..."> <span
+            class="align-middle">&nbsp;{{menu.libelle}}</span>
+        </a>
+      </li>
+
+      <li class="sidebar-header" *ngIf="menuPrincipale.length">
+        Menu Principale
+      </li>
+
+      <li class="sidebar-item" routerLinkActive="active" *ngFor="let menu of menuPrincipale">
+        <a class="sidebar-link" [routerLink]="[onRoutes(menu.route)]">
+          <img src="{{menu.image}}" height="24" width="24" alt="...">
+          <span class="align-middle">&nbsp;{{menu.libelle}}</span>
+        </a>
+      </li>
+
+      <li class="sidebar-header" *ngIf="menuParam.length">
+        Paramètre
+      </li>
+
+      <li class="sidebar-item" routerLinkActive="active" *ngFor="let menu of menuParam">
+        <a class="sidebar-link" [routerLink]="[onRoutes(menu.route)]">
+          <img src="{{menu.image}}" height="24" width="24" alt="...">
+          <span class="align-middle">&nbsp;{{menu.libelle}}</span>
+        </a>
+      </li>
+
+    </ul>
+
+  </div>
+</nav>

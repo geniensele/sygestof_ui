@@ -1,0 +1,19 @@
+<div>
+    <form #Formauthentic="ngForm">
+        <div class="grid p-fluid">
+            <div class="field col-12">
+                <span class="p-float-label mt-2">
+                    <input type="text" id="inputtext" pInputText ngModel name="username">
+                    <label for="inputtext">Username</label>
+                </span>
+                <span class="p-float-label mt-2">
+                    <input type="text" id="inputtext" pInputText ngModel name="motdepasse">
+                    <label for="inputtext">Mot de passe</label>
+                </span>
+            </div>
+        </div>
+            <div class="flex justify-content-end">
+                <button pButton pRipple type="button" label="Enregistrer" (click)="create(Formauthentic)" class="p-button-info "></button>
+            </div>
+    </form>
+</div>

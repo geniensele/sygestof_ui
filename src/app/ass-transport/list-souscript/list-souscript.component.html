@@ -1,0 +1,51 @@
+<div class="grid mt-2" *ngIf="statusForm==0">
+    <div class="col-12">
+		<div class="card">
+            <p-table #dt [value]="ResultatSearch" [columns]="cols" responsiveLayout="scroll"
+            [rows]="5" [globalFilterFields]="['denomination','nifassu','rccmassu']"
+            [rows]="5" [paginator]="true" [rowsPerPageOptions]="[5,10,15,20]" [showCurrentPageReport]="true"
+            currentPageReportTemplate="Affichage de l'element {first} to {last} of {totalRecords} entrés"
+            [(selection)]="selectedSouscript" selectionMode="multiple" [rowHover]="true" dataKey="id">
+                <ng-template pTemplate="caption">
+                    <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
+                        <span class="block mt-2 md:mt-0 p-input-icon-left">
+                            <i class="pi pi-search"></i>
+                            <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search..."  class="w-full sm:w-auto"/>
+                        </span>
+                        <button pButton pRipple type="button" icon="pi pi-plus" label="Nouveau" class="mr-2 mb-2" (click)="addSouscript()"></button>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th pSortableColumn="denomination">Souscripteur <p-sortIcon field="denomination"></p-sortIcon></th>
+                        <th pSortableColumn="rccmassu"> Rccm <p-sortIcon field="rccmassu"></p-sortIcon></th>
+                        <th pSortableColumn="nifassu">N° Réf <p-sortIcon field="nifassu"></p-sortIcon></th>
+                        <th></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-row>
+                    <tr>
+                        <td style="width:30%; min-width:10rem;" (click)="addContact(row)">
+                        <span class="p-column-title">Souscripteur</span>
+                        <a style="cursor: pointer;">{{row.denomination}}</a>
+                        </td>
+                        <td style="width:30%; min-width:10rem;">
+                            <span class="p-column-title">Rccm</span>
+                            {{row.rccmassu}}
+                        </td>
+                        <td style="width:30%; min-width:10rem;">
+                            <span class="p-column-title">N° Réf</span>
+                               {{row.nifassu}}
+                            </td>
+                        <td>
+                            <div class="flex">
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+		</div>
+	</div>
+</div>
+<app-details-souscript *ngIf="statusForm==1" [modelSouscripteur]="modelSouscripteur"></app-details-souscript>
+<app-add-souscript *ngIf="statusForm==2"></app-add-souscript>

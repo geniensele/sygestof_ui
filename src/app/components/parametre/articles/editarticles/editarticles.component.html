@@ -1,0 +1,38 @@
+<div >
+    <div class="grid p-fluid grid">
+        <div class="field col-12">
+            <span class="p-float-label mt-2">
+                <input type="text" id="inputtext" pInputText [(ngModel)]="article.libart" name="libelle">
+                <label for="inputtext">Article</label>
+            </span>
+            <span class="p-float-label mt-2">
+                <input type="text" id="inputtext" pInputText [(ngModel)]="article.prixachat" name="prixachat">
+                <label for="inputtext">Prix achat</label>
+            </span>
+            <span class="p-float-label mt-2">
+                <input type="text" id="inputtext" pInputText [(ngModel)]="article.prixvente" name="prixvente">
+                <label for="inputtext">Prix vente</label>
+            </span>
+            <span class="p-float-label mt-2">
+                <input type="text" id="inputtext" pInputText [(ngModel)]="article.qte" name="qte">
+                <label for="inputtext">Qté stock</label>
+            </span>
+        </div>
+        <div class="flex flex-wrap gap-3">
+            <div class="flex align-items-center">
+                <p-radioButton name="pizza" value="1" [(ngModel)]="article.etat" inputId="etat" />
+                <label for="ingredient1" class="ml-2">Activé</label>
+            </div>
+            
+            <div class="flex align-items-center">
+                <p-radioButton name="pizza" value="0" [(ngModel)]="article.etat" inputId="etat" />
+                <label for="ingredient2" class="ml-2">Désactivé</label>
+            </div>
+        </div>
+        
+    </div>
+    <div class="flex justify-content-end">
+        <button pButton pRipple type="button" label="Annuller" (click)="annulEdit()"  class="p-button-danger mr-2"></button>
+        <button pButton pRipple type="button" label="Enregistrer" (click)="edit()"  class="p-button-info "></button>
+    </div>
+</div>

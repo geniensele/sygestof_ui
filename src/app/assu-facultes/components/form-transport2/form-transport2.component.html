@@ -1,0 +1,529 @@
+<div class="container p-4" *ngIf="!idSorti">
+  <div class="card">
+    <div class="card-body row">
+      <div class="col-md-12">
+        <!-- partie recherche -->
+
+        <form [formGroup]="FormSearch">
+          <div class="fieldset row mt-3" style="padding: 19px 0px 0 16px; margin-left: 0; margin-right: 0;">
+            <div class="row mb-3">
+              <label for="" class="col-sm-3 px-1 col-form-label col-lg-2">Recherche :<span
+                  class="text-danger ms-1">*</span></label>
+              <div class="col-sm-9 col-lg-10">
+                <div class="input-group">
+                  <input type="text" title="Recherche par Noms ou Numéro" placeholder=""
+                    class="form-control border border-primary" formControlName="search" autofocus>
+                  <button type="submit" class="input-group-text border border-primary"
+                    (click)="recherch(FormSearch.value.search)">
+                    <i class="fa fa-search"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+        <!--
+            <div>
+              <router-outlet></router-outlet>
+            </div>
+          -->
+        <div class="row ps-3 pe-3" *ngIf="indiceAffiche==1">
+          <div class="col-md-12 fieldset">
+            <legend
+              style="min-width: 20px; width: 20%; border: 1px solid #50a4f1;border-radius: 17px;text-align: center;">
+              Résultat de la recherche</legend>
+            <div class="table-responsive">
+              <button type="button" (click)="onclickNouveau()"
+                class="btn btn-sm btn-primary float-end mb-1 rounded-pill">
+                <span>
+                  <span><i class="fa fa-plus"></i></span> Nouvau
+                </span>
+              </button>
+              <table class="ui-table table-sm table-striped mb-2 ms-3">
+                <thead>
+                  <tr>
+                    <th style="width: 45%;">Souscripteur</th>
+                    <th style="width: 25%" class="d-none d-xl-table-cell">Rccm</th>
+                    <th style="width: 25%" class="d-none d-xl-table-cell">N° Réf</th>
+                    <th style="width: 5%"></th>
+                  </tr>
+                </thead>
+                <tbody *ngIf="indiceZone==1">
+                  <tr *ngFor="let item of ResultatSearch">
+                    <td style="margin-left: 5px;">
+                      <a (click)="addContact(item)">{{ item.denomination }}</a>
+                    </td>
+                    <td style="margin-left: 5px;" class="d-none d-xl-table-cell">{{ item.nifassu }}</td>
+                    <td style="margin-left: 5px;" class="d-none d-xl-table-cell">{{ item.rccmassu }}</td>
+                    <td style="text-align: center;" class="d-none d-xl-table-cell py-1">
+                      <button type="button" class="btn btn-sm btn-primary  rounded-circle"
+                        (click)="openmodaldetail(item)" [id]="item.id_persphysique">
+                        <i class="fa fa-info"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+                <tbody *ngIf="indiceZone==2">
+                  <tr>
+                    <td colspan="4" class="text-center fw-bolder p-1">
+                      <span>
+                        Aucun résultat trouvé pour la recherche <span class="text-danger">"{{textnotfound}}"</span>
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="row ps-3 pe-3" *ngIf="indiceAffiche==2 || indiceAffiche=='1A'">
+          <div class="col-md-12 fieldset">
+            <legend style="min-width: 20px; width: 16%; border: 1px solid #50a4f1;border-radius: 17px;">Nouveau
+              Souscripteur</legend>
+            <div class="col-sm-6 offset-3">
+              <div class="btn-group w-100 ps-3 pe-1 mb-3">
+
+                <div class="btn-group col-md-12" role="group" aria-label="Basic outlined example">
+                  <button type="button" (click)="getpersonneCreate('non')"
+                    [ngClass]="{'btn-primary': FormSouscripteur1.value.assumoph=='non'}"
+                    class="btn btn-outline-primary">Physique</button>
+                  <button type="button" (click)="getpersonneCreate('oui')"
+                    [ngClass]="{'btn-primary': FormSouscripteur1.value.assumoph=='oui'}"
+                    class="btn btn-outline-primary">Entreprise</button>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row ps-3 pe-3" *ngIf="indiceAffiche==3">
+          <div class="fieldset">
+            <legend style="min-width: 20px; width: 20%; ">Assurée Bien du Souscripteur</legend>
+            <!--
+              <span class="float-sm-end retourA" (click)="onretourTableau()">x</span>
+            -->
+            <form [formGroup]="FormSouscripteur1">
+              <div class="row ps-3" *ngIf="FormSouscripteur.value.assumoph=='oui'">
+                <small class="col-sm-5 fs-6">
+                  <span class="col-sm-3 text-end">Entreprise : </span>
+                  <span class="col-sm-9 fs-5">{{FormSouscripteur.value.desoassu}}</span>
+                </small>
+                <small class="col-sm-3 fs-6">
+                  <span class="col-sm-2 text-end">Rccm : </span>
+                  <span class="col-sm-10 fs-5">{{FormSouscripteur.value.rccmassu}}</span>
+                </small>
+                <small class="col-sm-3 fs-6">
+                  <span class="col-sm-2 text-end">NIF : </span>
+                  <span class="col-sm-10 fs-5">{{FormSouscripteur.value.nifassu}}</span>
+                </small>
+                <hr>
+              </div>
+              <div class="row ps-3">
+                <div class="col-md-4">
+                  <small class="row fs-6">
+                    <span class="col-sm-4 text-end">Nom : </span>
+                    <span class="col-sm-8 fs-5">{{FormSouscripteur.value.nomassu}}</span>
+                  </small>
+                  <small class="row fs-6">
+                    <span class="col-sm-4 text-end">Post Nom : </span>
+                    <span class="col-sm-8 fs-5">{{FormSouscripteur.value.pstnassu}}</span>
+                  </small>
+                  <small class="row fs-6">
+                    <span class="col-sm-4 text-end">Prenom : </span>
+                    <span class="col-sm-8 fs-5">{{FormSouscripteur.value.prenassu}}</span>
+                  </small>
+                </div>
+                <div class="col-md-6">
+                  <small class="row fs-6">
+                    <span class="col-sm-3 text-end">Adresse : </span>
+                    <span class="col-sm-9 fs-5">Size {{FormSouscripteur.value.avenuassu}} N°
+                      {{FormSouscripteur.value.adnuassu}}, {{FormSouscripteur.value.adqtassu}},
+                      {{FormSouscripteur.value.paetassu}}, {{FormSouscripteur.value.adcoassu}}</span>
+                  </small>
+                  <small class="row fs-6">
+                    <span class="col-sm-3 text-end">Téléphone : </span>
+                    <span class="col-sm-9 fs-5">{{FormSouscripteur.value.telassu}}</span>
+                  </small>
+                  <small class="row fs-6">
+                    <span class="col-sm-3 text-end">E-mail : </span>
+                    <span class="col-sm-9 fs-5">{{FormSouscripteur.value.mailassu}}</span>
+                  </small>
+                </div>
+
+              </div>
+
+            </form>
+            <div class="ps-4 pe-0 mt-3 mb-3 col-sm-12">
+              <ul class="nav nav-tabs" id="myTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home"
+                    type="button" role="tab" aria-controls="home" aria-selected="true">
+                    {{count}}
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation" (click)="getAssHisto()">
+                  <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button"
+                    role="tab" aria-controls="profile" aria-selected="false">
+                    ({{_rowsHisto.length}}) Historique
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <!--  <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact" type="button" role="tab" aria-controls="contact" aria-selected="false">
+                    Archives
+                  </button> -->
+                </li>
+              </ul>
+              <div class="tab-content" id="myTabContent ps-3">
+                <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+                  <div class="row col-md-12 mt-3 mx-0">
+                    <!--
+                    <div class="col-md-4">
+                      <span>N° Police : </span><span>{{numpolice}}</span>
+                    </div>-->
+                    <div class="text-end col-md-12 px-0">
+                      <div class="btn-group">
+                        <button type="button" (click)="onAddBien()" class="btn btn-sm btn-success rounded">
+                          <i class="fa fa-plus"></i><span> Ajouter Bien </span>
+                        </button>
+                        <!-- <button type="button" (click)="functionClic()" class="btn btn-sm btn-success col-md-6 rounded">
+                             Paiement
+                            </button> -->
+                        <button *ngIf="rowsbien.length" type="button" (click)="openDialog()"
+                          class="btn btn-sm btn-success col-md-6 rounded">
+                          <i class="fa fa-money"></i> Payer
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-12">
+                    <div class="table-responsive">
+                      <p-table [value]="_dataSource" scrollDirection="both" [scrollable]="true" scrollHeight="400px" styleClass="mt-3" responsiveLayout="scroll">
+
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th style="width:200px" pFrozenColumn alignFrozen="right">N° police</th>
+                                <th style="width:200px" alignFrozen="right" pFrozenColumn>Garantie</th>
+                                <th style="width:200px" pFrozenColumn alignFrozen="left">Prime</th>
+                                <th style="width:200px">Accessoire</th>
+                                <th style="width:200px">Surprime</th>
+                                <th style="width:200px">TVA</th>
+                                <th style="width:200px">Total</th>
+                                <th style="width:200px">Action</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-customer>
+                            <tr>
+                                <td style="width:200px" pFrozenColumn>{{customer.numepoli}}</td>
+                                <td style="width:200px" pFrozenColumn>{{customer.type_garantie}}</td>
+                                <td style="width:200px" pFrozenColumn>{{customer.primnett}}</td>
+                                <td style="width:200px" pFrozenColumn>{{customer.fraisacc}}</td>
+                                <td style="width:200px" pFrozenColumn>{{customer.msurpapp}}</td>
+                                <td style="width:200px" pFrozenColumn>{{customer.tvajoute}}</td>
+                                <td style="width:200px" pFrozenColumn>{{customer.mtriordi}}</td>
+                                <td style="width:200px" pFrozenColumn>
+                                    <button type="button" class="btn btn-sm btn-info rounded"
+                                (click)="opendetailbien(customer,customer.idrow)" [id]="customer.idrow">
+                                <i class="fa fa-info"></i>
+                              </button> |
+                              <button type="button" class="btn btn-sm btn-primary rounded" [id]="customer.idrow"
+                                (click)="onPrint(customer)">
+                                <i class="fa fa-book"></i>
+                              </button>
+                                </td>
+
+                            </tr>
+                        </ng-template>
+                       </p-table>
+                    </div>
+                  </div>
+                </div>
+                <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+                  <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+                    <div class="col-md-12">
+                      <div class="table-responsive">
+                        <p-table [value]="dataSource" scrollDirection="both" [scrollable]="true" scrollHeight="400px" styleClass="mt-3" responsiveLayout="scroll">
+
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th style="width:200px" pFrozenColumn>N° police</th>
+                                    <th style="width:200px" alignFrozen="left" pFrozenColumn [frozen]="idFrozen">N° certificat</th>
+                                    <th style="width:200px">Prime</th>
+                                    <th style="width:200px">Accessoire</th>
+                                    <th style="width:200px">Surprime</th>
+                                    <th style="width:200px">TVA </th>
+                                    <th style="width:200px">Total </th>
+                                    <th style="width:200px">Action </th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-customer>
+                                <tr>
+                                    <td style="width:200px" pFrozenColumn>{{customer.numepoli}}</td>
+                                    <td style="width:200px" pFrozenColumn>{{customer.numcertificat}}</td>
+                                    <td style="width:200px" pFrozenColumn>{{customer.primnett}}</td>
+                                    <td style="width:200px" pFrozenColumn>{{customer.fraisacc}}</td>
+                                    <td style="width:200px" pFrozenColumn>{{customer.msurpapp}}</td>
+                                    <td style="width:200px" pFrozenColumn>{{customer.tvajoute}}</td>
+                                    <td style="width:200px" pFrozenColumn>{{customer.mtriordi}}</td>
+                                    <td style="width:200px" pFrozenColumn>
+                                        <button type="button" class="btn btn-sm btn-primary rounded" title="Quittance"
+                                        (click)="onQuittance(customer.id)">
+                                        <i class="fa fa-money"></i>
+                                      </button> |
+                                      <button type="button" class="btn btn-sm btn-primary rounded" title="Contrat"
+                                        (click)="onPrint(customer)">
+                                        <i class="fa fa-book"></i>
+                                      </button> |
+                                      <button [disabled]="!customer.numcertificat" type="button"
+                                        class="btn btn-sm btn-success rounded" (click)="onPrintCertificat(customer)">
+                                        <i class="fa fa-book"></i>
+                                      </button> |
+                                      <button *ngIf="customer.numcertificat" type="button"
+                                        class="btn btn-success btn-sm rounded-circle" (click)="onEnvoieMail(customer.id)">
+                                        <i class="fa fa-check" aria-hidden="true"></i>
+                                      </button>
+                                      <button *ngIf="!customer.numcertificat" type="button" class="btn btn-sm btn-danger rounded"
+                                        (click)="demandeCertificat(customer)">
+                                        <i class="fa fa-send" aria-hidden="true"></i>
+                                      </button>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                            </p-table>
+                      </div>
+                      </div>
+                  </div>
+                </div>
+                <!-- <div class="tab-pane fade" id="contact" role="tabpanel" aria-labelledby="contact-tab">
+                  tabl3
+                </div> -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="row ps-1 pe-1" *ngIf="indiceAffiche=='1A'">
+          <div class="col-md-12">
+            <form [formGroup]="FormSouscripteur1">
+
+              <div class="fieldset mt-2 pe-3" *ngIf="typeperson=='oui'">
+                <legend style="min-width: 20px; width: 16%;border: 1px solid #50a4f1;border-radius: 17px;">Entreprise
+                </legend>
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="row mb-3">
+                      <label for="inputEmail3" class="col-sm-4 col-form-label text-end">Dénomination:<span
+                          class="text-danger ms-1">*</span></label>
+                      <div class="col-sm-8">
+                        <input type="email" class="form-control border border-primary" formControlName="desoassu"
+                          id="inputEmail3">
+                      </div>
+                    </div>
+                    <div class="row mb-3">
+                      <label for="" class="col-sm-4 col-form-label text-end">N°RCCM:<span
+                          class="text-danger ms-1">*</span></label>
+                      <div class="col-sm-8">
+                        <input type="text" class="form-control border border-primary" formControlName="rccmassu" id="">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="row mb-3">
+                      <label for="" class="col-sm-4 col-form-label text-end">NIF:<span
+                          class="text-danger ms-1">*</span></label>
+                      <div class="col-sm-8">
+                        <input type="text" class="form-control border border-primary" formControlName="nifassu" id="">
+                      </div>
+                    </div>
+                    <div class="row mb-3">
+                      <label for="" class="col-sm-6 col-form-label text-end">Assujetti
+                        TVA:<span class="text-danger ms-1">*</span></label>
+                      <div class="col-sm-6 mt-1">
+                        <div class="form-check form-check-inline">
+                          <input class="form-check-input" type="radio" formControlName="assjtva" id="exampleRadios1"
+                            value="true">
+                          <label class="form-check-label" for="exampleRadios1">
+                            Oui
+                          </label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                          <input class="form-check-input" type="radio" formControlName="assjtva" id="exampleRadios2"
+                            value="false">
+                          <label class="form-check-label" for="exampleRadios2">
+                            Non
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="fieldset mt-2 pe-3">
+                <legend style="min-width: 20px; width: 16%;">Contact</legend>
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="row mb-3">
+                      <label for="" class="col-sm-4 col-form-label text-end">Nom:<span
+                          class="text-danger ms-1">*</span></label>
+                      <div class="col-sm-8">
+                        <input type="text" class="form-control border border-primary" formControlName="nomassu" id="">
+                      </div>
+                    </div>
+                    <div class="row mb-3">
+                      <label for="" class="col-sm-4 col-form-label text-end">Postnom:<span
+                          class="text-danger ms-1">*</span></label>
+                      <div class="col-sm-8">
+                        <input type="text" class="form-control border border-primary" formControlName="pstnassu" id="">
+                      </div>
+                    </div>
+                    <div class="row mb-3">
+                      <label for="" class="col-sm-4 col-form-label text-end">Prénom:<span
+                          class="text-danger ms-1">*</span></label>
+                      <div class="col-sm-8">
+                        <input type="text" class="form-control border border-primary" formControlName="prenassu" id="">
+                      </div>
+                    </div>
+                    <div class="row mb-3">
+                      <label for="" class="col-sm-4 col-form-label text-end">Genre:<span
+                          class="text-danger ms-1">*</span></label>
+                      <div class="col-sm-8 mt-1">
+                        <div class="form-check form-check-inline">
+                          <input class="form-check-input" type="radio" formControlName="genrassu" id="genre1" value="M"
+                            checked>
+                          <label class="form-check-label" for="genre1">
+                            Masculin
+                          </label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                          <input class="form-check-input" type="radio" formControlName="genrassu" id="genre2" value="F">
+                          <label class="form-check-label" for="genre2">
+                            Féminin
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row mb-3">
+                      <label for="" class="col-sm-4 col-form-label text-end">Profession:<span
+                          class="text-danger ms-1">*</span></label>
+                      <div class="col-sm-8">
+                        <select class="form-select border border-primary" aria-label="Default select example"
+                          formControlName="id_profession">
+                          <option value="">--Selectionner--</option>
+                          <option *ngFor="let profession of listProfession" [ngValue]="profession.id_profession">{{
+                            profession.libprofession }}
+                          </option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="row mb-3">
+                      <label for="inputsocial" class="col-sm-4 col-form-label text-end">Pays:<span
+                          class="text-danger ms-1">*</span></label>
+                      <div class="col-sm-8">
+                        <select class="form-select" aria-label="Default select example" formControlName="paetassu">
+                          <option value="">--Selectionner--</option>
+                          <option *ngFor="let lpays of listPays" [ngValue]="lpays.pays_id"> {{lpays.libpays}}
+                          </option>
+                        </select>
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="row mb-3"
+                      *ngIf="!(FormSouscripteur1.value.paetassu=='CD' || FormSouscripteur1.value.paetassu=='')">
+                      <label for="" class="col-sm-4 col-form-label text-end">Adresse à l'étranger :<span
+                          class="text-danger ms-1">*</span></label>
+                      <div class="col-sm-8">
+                        <input type="text" class="form-control border border-primary" formControlName="adetassu" id="">
+                      </div>
+                    </div>
+
+                    <div class="row mb-3">
+                      <label for="" class="col-sm-4 col-form-label text-end">Province:<span
+                          class="text-danger ms-1">*</span></label>
+                      <div class="col-sm-8">
+                        <select class="form-select border border-primary"
+                          (change)="oncharge(FormSouscripteur1.value.provassu)" aria-label="Default select example"
+                          formControlName="provassu">
+                          <option value="">--Selectionner--</option>
+                          <option *ngFor="let prov of listprovince" [ngValue]="prov.codeprovince">{{ prov.province }}
+                          </option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="row mb-3">
+                      <label for="" class="col-sm-4 col-form-label text-end">Commune/Territoire:<span
+                          class="text-danger ms-1">*</span></label>
+                      <div class="col-sm-8">
+                        <select class="form-select border border-primary" aria-label="Default select example"
+                          formControlName="adcoassu">
+                          <option value="">--Selectionner--</option>
+                          <option *ngFor="let vill of listVillebyprov" [ngValue]="vill.ville_id">{{ vill.libville }}
+                          </option>
+                        </select>
+                      </div>
+
+                    </div>
+
+                    <div class="row mb-3">
+                      <label for="" class="col-sm-4 col-form-label text-end">Quartier<span class="text-danger ms-1">*</span></label>
+                      <div class="col-sm-8">
+                        <input type="text" class="form-control border border-primary" formControlName="adqtassu" id="">
+                      </div>
+                    </div>
+
+                    <div class="row mb-3">
+                      <label for="" class="col-sm-4 col-form-label text-end">Adresse:<span
+                          class="text-danger ms-1">*</span></label>
+                      <div class="col-sm-5">
+                        <input type="text" placeholder="Avenue" class="form-control border border-primary"
+                          formControlName="avenuassu" id="">
+                      </div>
+                      <div class="col-sm-3">
+                        <input type="text" placeholder="Numero" class="form-control border border-primary"
+                          formControlName="adnuassu" id="inputnumav">
+                      </div>
+                    </div>
+
+                    <div class="row mb-3">
+                      <label for="" class="col-sm-4 col-form-label text-end">Téléphone:<span
+                          class="text-danger ms-1">*</span></label>
+                      <div class="col-sm-8">
+                        <input type="text" class="form-control border border-primary" formControlName="telassu" id="">
+                      </div>
+                    </div>
+                    <div class="row mb-3">
+                      <label for="" class="col-sm-4 col-form-label text-end">E-mail:<span
+                          class="text-danger ms-1">*</span></label>
+                      <div class="col-sm-8">
+                        <input type="email" class="form-control border border-primary" formControlName="mailassu" id="">
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+
+            </form>
+
+            <div mat-dialog-actions>
+              <button type="button" [disabled]="!FormSouscripteur1.valid"
+                (click)="onsaveSouscripteur(FormSouscripteur1.value)" class="btn btn-sm buttn-rounder">Valider</button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<app-paiement-assu *ngIf="idSorti" [paramPolice]="paramPolice" [_listassurance]="_listassurance"
+  (changeStatus)="ChangeetatForm()"></app-paiement-assu>

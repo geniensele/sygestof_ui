@@ -1,0 +1,50 @@
+<div class="card" style="border-radius: 20px; overflow: hidden;">
+    <p-table [value]="detFactur" [paginator]="false" [rows]="5">
+        <ng-template pTemplate="caption">
+            <div class="flex justify-content-end">
+                <button pButton pRipple type="button" (click)="impressFact()" label="" icon="pi pi-print" class="p-button-info inline-block "></button>
+            </div>
+                    </ng-template>
+        <ng-template pTemplate="header">
+            <tr>
+                <th pSortableColumn="category">Article
+                </th>
+                <th pSortableColumn="price">Quantité
+                </th>
+                <th pSortableColumn="price">Prix Unit
+                </th>
+                <th pSortableColumn="price">Montant total
+                </th>
+                <th pSortableColumn="price">Actions
+                </th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-item  >
+            <tr>
+                <td>{{item.libart}}</td>
+                <td>{{item.qte}}</td>
+                <td>{{item.prixvente}}</td>
+                <td>{{item.totalvente}}</td>
+                <td style="text-align: center">
+                    <button pButton pRipple icon="pi pi-trash" (click)="deletDetFact()" class="p-button-danger mr-3" ></button>
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="footer">
+            <tr>
+                <td style="text-align: right; font-weight: bold;">Total à payer :</td>
+                <td colspan="4" style="font-weight: bold;">{{ param.montanttotal }}</td>
+                <td></td>
+            </tr>
+        </ng-template>
+        
+    </p-table> 
+</div>
+
+    
+    
+    
+    
+    
+    
+    

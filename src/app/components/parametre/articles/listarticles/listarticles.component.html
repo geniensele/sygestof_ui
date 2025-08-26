@@ -1,0 +1,52 @@
+
+
+<div class="card-container" style="border-radius: 20px; overflow: hidden;">
+    <div class="inventory p-card">
+        <p-table [value]="articles" [paginator]="true" [rows]="5" style="display: flexbox;">
+            <ng-template pTemplate="caption">
+                <div class="flex justify-content-between p-2">
+                    <form #Formarticle="ngForm">
+                        <span  class="p-float-label">
+                            <p-dropdown [options]="categorie" class="" [(ngModel)]="idcat" name="idcat" optionValue="idcat" optionLabel="libellecat" (onChange)="onfiltredata(idcat)"  placeholder="Categori"></p-dropdown>
+                            <label for="dropdown">Categorie</label>
+                        </span>
+                    </form>
+                    <div>
+                        <button pButton pRipple type="button" (click)="openModal()"  label="Ajouter Articles" icon="pi pi-plus" class="p-button-success inline-block m"></button>
+                    </div>
+                </div>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <th style="width: 30%; " pSortableColumn="name">Nom article
+                        <p-sortIcon field="name"></p-sortIcon>
+                    </th>
+                    <th style="width: 15% ;" pSortableColumn="category">Prix achat
+                        <p-sortIcon field="category"></p-sortIcon>
+                    </th>
+                    <th style="width: 15% ;" pSortableColumn="price">Prix vente
+                        <p-sortIcon field="price"></p-sortIcon>
+                    </th>
+                    <th style="width: 15% ;" pSortableColumn="price">Qté stock
+                        <p-sortIcon field="price"></p-sortIcon>
+                    </th>
+                    <th style="width: 15% ;" pSortableColumn="price">Actions
+                        <p-sortIcon field="price"></p-sortIcon>
+                    </th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-item  >
+                <tr>
+                    <td>{{item.libart}}</td>
+                    <td style="text-align: center">{{item.prixachat}}</td>
+                    <td style="text-align: center">{{item.prixvente}}</td>
+                    <td style="text-align: center">{{item.qtestock}}</td>
+                    <td style="text-align: center">
+                        <button pButton pRipple (click)="editModal(item)" icon="pi pi-pencil" class="p-button-primary mr-3" ></button>
+                        </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+

@@ -1,0 +1,17 @@
+/*Responsive layout for smaller screens */
+@media (max-width: 768px) {
+    .col-6 {
+        width: 100%;
+    }
+    .p-float-label {
+        margin-bottom: 1rem;
+    }
+    .flex {
+        flex-direction: column;
+    }
+}
+
+/* Adjust padding and margins for buttons */
+.p-button-success {
+    margin-left: 0 !important;
+    margin-top: 1rem !important}

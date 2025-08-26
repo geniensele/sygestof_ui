@@ -1,0 +1,27 @@
+<div>
+    <form #Formutil="ngForm">
+        <div class="grid p-fluid grid">
+            <div class="field col-12">
+                <span class="p-float-label mt-2">
+                    <input type="text" id="inputtext" pInputText ngModel name="nomutil">
+                    <label for="inputtext">Nom</label>
+                </span>
+                <span class="p-float-label mt-2">
+                    <input type="text" id="inputtext" pInputText ngModel name="prenomutil">
+                    <label for="inputtext">Prenom</label>
+                </span>
+                <span class="p-float-label mt-2">
+                    <input type="text" id="inputtext" pInputText ngModel name="emailutil">
+                    <label for="inputtext">E-mail</label>
+                </span>
+                <span class="p-float-label mt-2">
+                    <input type="text" id="inputtext" pInputText ngModel name="telephoneutil">
+                    <label for="inputtext">Telephone</label>
+                </span>
+            </div>
+        </div>
+        <div class="flex justify-content-end">
+            <button pButton pRipple type="button" label="Enregistrer" (click)="create(Formutil)" class="p-button-info "></button>
+        </div>
+    </form>
+</div>
